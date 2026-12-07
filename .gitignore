@@ -1,0 +1,30 @@
+# Build outputs
+Debug_FLASH/
+Release_FLASH/
+Debug_RAM/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.srec
+*.map
+*.siz
+
+# S32DS / Eclipse workspace metadata & machine-specific files
+.metadata/
+.settings/
+.s32ds_packages_support/
+RemoteSystemsTempFiles/
+*.launch
+.default_mex
+ClockConfigurationMappings.txt
+ClockYaml.txt
+*.log
+
+# NXP RTD vendor package (document exact RTD version in README.md instead)
+RTD/
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
