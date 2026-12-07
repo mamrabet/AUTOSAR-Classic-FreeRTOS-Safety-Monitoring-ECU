@@ -1,0 +1,92 @@
+#include "Os_Tasks.h"
+#include "FreeRTOS.h"
+#include "task.h"
+
+#include "Swc_ImpactDetect.h"
+#include "Swc_ModeManager.h"
+#include "Swc_HmiLed.h"
+#include "Swc_ThermalMonitor.h"
+
+static void Task_10ms(void *pvParameters)
+{
+    (void)pvParameters;
+    TickType_t lastWake = xTaskGetTickCount();
+    for (;;)
+    {
+        Swc_ImpactDetect_Run10ms();
+        vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(10U));
+    }
+}
+
+static void Task_50ms(void *pvParameters)
+{
+    (void)pvParameters;
+    TickType_t lastWake = xTaskGetTickCount();
+    for (;;)
+    {
+    	Swc_ModeManager_Run50ms();
+    	Swc_HmiLed_Run50ms();
+        vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(50U));
+    }
+}
+
+static void Task_100ms(void *pvParameters)
+{
+    (void)pvParameters;
+    TickType_t lastWake = xTaskGetTickCount();
+    for (;;)
+    {
+    	Swc_ThermalMonitor_Run100ms();
+        vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(100U));
+    }
+}
+
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
+{
+    (void)xTask;
+    (void)pcTaskName;
+    taskDISABLE_INTERRUPTS();
+    for (;;) {}
+}
+
+void vApplicationMallocFailedHook(void)
+{
+    taskDISABLE_INTERRUPTS();
+    for (;;) {}
+}
+
+void Os_Tasks_InitAndStart(void)
+{
+	TaskHandle_t xTask10msHandle = NULL;
+	BaseType_t xTask10ms = xTaskCreate(
+			 Task_10ms,
+	        "Task_10ms",
+	        256U,
+	        NULL,
+	        3,                 // Priority
+	        &xTask10msHandle     // Task handle
+	    );
+	TaskHandle_t xTask50msHandle = NULL;
+	BaseType_t xTask50ms = xTaskCreate(
+			 Task_50ms,
+	        "Task_50ms",
+	        256U,
+	        NULL,
+	        2,                 // Priority
+	        &xTask50msHandle     // Task handle
+	    );
+	TaskHandle_t xTask100msHandle = NULL;
+	BaseType_t xTask100ms = xTaskCreate(
+			 Task_100ms,
+	        "Task_100ms",
+	        256U,
+	        NULL,
+	        1,                 // Priority
+	        &xTask100msHandle     // Task handle
+	    );
+
+	configASSERT(xTask10ms == pdPASS);
+	configASSERT(xTask50ms == pdPASS);
+	configASSERT(xTask100ms == pdPASS);
+	vTaskStartScheduler();
+}

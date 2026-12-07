@@ -68,7 +68,7 @@ VTABLE:
 .long 0                         /* Reserved */
 .long 0                         /* Reserved */
 .long 0                         /* Reserved */
-.long SVC_Handler+1             /* SVCall Handler */
+.long SVC_Handler               /* SVCall Handler */
 .long DebugMon_Handler          /* Debug Monitor Handler */
 .long 0                         /* Reserved */
 .long PendSV_Handler            /* PendSV Handler */

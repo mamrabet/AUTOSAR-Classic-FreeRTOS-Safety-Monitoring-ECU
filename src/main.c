@@ -41,14 +41,11 @@ extern "C" {
 ==================================================================================================*/
 #include "Mcu.h"
 #include "Port.h"
-#include "Dio.h"
+#include "IoHwAb.h"
 #include "Platform.h"
-#include "Gpt.h"
+#include "Rte.h"
+#include "Os_Tasks.h"
 
-#define PIT0_CLK_HZ 40000000UL
-#define LED_BLINK_TICKS (PIT0_CLK_HZ / 2U)
-#define BTN_RELEASED STD_LOW
-#define BTN_PRESSED STD_HIGH
 
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
@@ -78,7 +75,7 @@ extern "C" {
 /*==================================================================================================
 *                                      GLOBAL VARIABLES
 ==================================================================================================*/
-static volatile boolean g_timerTick = FALSE;
+
 /*==================================================================================================
 *                                   LOCAL FUNCTION PROTOTYPES
 ==================================================================================================*/
@@ -92,52 +89,7 @@ static volatile boolean g_timerTick = FALSE;
 /*==================================================================================================
 *                                       GLOBAL FUNCTIONS
 ==================================================================================================*/
-
-
-
-void TestDelay(uint32 delay);
-void TestDelay(uint32 delay)
-{
-    static volatile uint32 DelayTimer = 0;
-    while(DelayTimer < delay)
-    {
-        DelayTimer++;
-    }
-    DelayTimer = 0;
-}
-
-void Gpt_LedBlinkCallback(void);
-void Gpt_LedBlinkCallback(void){
-	g_timerTick = TRUE;
-}
-
-static void SetLedColor(uint8 color, boolean isOn);
-static void SetLedColor(uint8 color, boolean isOn)
-{
-    /* Turn all 3 channels OFF first so colors never overlap */
-    Dio_WriteChannel(DioConf_DioChannel_LED_RED,   STD_LOW);
-    Dio_WriteChannel(DioConf_DioChannel_LED_GREEN, STD_LOW);
-    Dio_WriteChannel(DioConf_DioChannel_LED_BLUE,  STD_LOW);
-
-    if (isOn == TRUE)
-    {
-        switch (color)
-        {
-            case 0U:
-                Dio_WriteChannel(DioConf_DioChannel_LED_RED, STD_HIGH);
-                break;
-            case 1U:
-                Dio_WriteChannel(DioConf_DioChannel_LED_GREEN, STD_HIGH);
-                break;
-            case 2U:
-                Dio_WriteChannel(DioConf_DioChannel_LED_BLUE, STD_HIGH);
-                break;
-            default:
-                /* Invalid color index: keep LED off */
-                break;
-        }
-    }
-}
+void Gpt_LedBlinkCallback(void) {}
 
 /**
 * @brief        Main function of the example
@@ -162,48 +114,9 @@ int main(void)
     /* Initialize all pins using the Port driver */
     Port_Init(NULL_PTR);
     Platform_Init(NULL_PTR);
-    Gpt_Init(&Gpt_Config);
-    Gpt_EnableNotification(GptConf_GptChannelConfiguration_GptChannelConfiguration_0);
-    Gpt_StartTimer(GptConf_GptChannelConfiguration_GptChannelConfiguration_0, LED_BLINK_TICKS);
-
-    uint8 activeColor = 0U;          /* 0 = Red, 1 = Green, 2 = Blue */
-    boolean ledOn = FALSE;
-    Dio_LevelType prevSw2 = BTN_RELEASED;  /* match your UM12406 logic */
-    Dio_LevelType prevSw3 = BTN_RELEASED;
-
-    while (1)
-    {
-		/* 1) Handle hardware timer tick (non-blocking) */
-		if (g_timerTick == TRUE)
-		{
-			g_timerTick = FALSE;
-			ledOn = (ledOn == FALSE) ? TRUE : FALSE;
-			SetLedColor(activeColor, ledOn);
-		}
-
-		/* 2) Edge-detect SW2 press (released -> pressed) */
-		Dio_LevelType currSw2 = Dio_ReadChannel(DioConf_DioChannel_BTN_SW2);
-		if ((prevSw2 == BTN_RELEASED) && (currSw2 == BTN_PRESSED))
-		{
-			activeColor = (activeColor + 1U) % 3U;  /* cycle forward */
-			SetLedColor(activeColor, ledOn);        /* immediate feedback */
-			/* brief debounce pause (e.g., ~20 ms) so contact bounce doesn't double-count */
-			TestDelay(200000U);
-		}
-		prevSw2 = currSw2;
-
-		/* Same pattern for SW3 (e.g., cycle backward: (activeColor + 2U) % 3U) */
-		Dio_LevelType currSw3 = Dio_ReadChannel(DioConf_DioChannel_BTN_SW3);
-		if ((prevSw3 == BTN_RELEASED) && (currSw3 == BTN_PRESSED))
-		{
-			activeColor = (activeColor + 1U) % 3U;  /* cycle forward */
-			SetLedColor(activeColor, ledOn);        /* immediate feedback */
-			/* brief debounce pause (e.g., ~20 ms) so contact bounce doesn't double-count */
-			TestDelay(200000U);
-		}
-	   prevSw3 = currSw3;
-
-    }
+    IoHwAb_Init();
+    Rte_Init();
+    Os_Tasks_InitAndStart();
 
 
 
