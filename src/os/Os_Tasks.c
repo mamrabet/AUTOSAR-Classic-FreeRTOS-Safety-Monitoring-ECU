@@ -6,6 +6,8 @@
 #include "Swc_ModeManager.h"
 #include "Swc_HmiLed.h"
 #include "Swc_ThermalMonitor.h"
+#include "UartCli.h"
+#include "AppDem.h"
 
 static void Task_10ms(void *pvParameters)
 {
@@ -38,6 +40,18 @@ static void Task_100ms(void *pvParameters)
     {
     	Swc_ThermalMonitor_Run100ms();
         vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(100U));
+    }
+}
+
+static void Task_Cli(void *pvParameters)
+{
+    (void)pvParameters;
+    UartCli_Init();
+    for (;;)
+    {
+        UartCli_Poll();
+        AppDem_MainFunction();
+        vTaskDelay(pdMS_TO_TICKS(20U));
     }
 }
 
@@ -88,5 +102,16 @@ void Os_Tasks_InitAndStart(void)
 	configASSERT(xTask10ms == pdPASS);
 	configASSERT(xTask50ms == pdPASS);
 	configASSERT(xTask100ms == pdPASS);
+
+	TaskHandle_t xTaskCliHandle = NULL;
+	BaseType_t xTaskCli = xTaskCreate(
+	        Task_Cli,
+	        "Task_Cli",
+	        384U,
+	        NULL,
+	        1,
+	        &xTaskCliHandle
+	    );
+	configASSERT(xTaskCli == pdPASS);
 	vTaskStartScheduler();
 }

@@ -38,10 +38,22 @@ void Swc_ModeManager_Run50ms(void)
         s_baseDriveMode = ECU_MODE_NORMAL;
     }
 
-    /* 1) Highest priority: crash/impact immediately latches SAFE_STATE */
+    /* 1) Highest priority: crash/impact immediately latches SAFE_STATE & logs DTC */
     if (Rte_Read_ImpactDetected())
     {
         s_faultLatched = true;
+        Rte_Call_Dem_ReportEvent(DEM_EVENT_CRASH_IMPACT, true);
+    }
+    else
+    {
+        Rte_Call_Dem_ReportEvent(DEM_EVENT_CRASH_IMPACT, false);
+    }
+
+    /* 1b) Allow UDS CLEAR_DTC command from CLI to clear latched SAFE_STATE */
+    if (Rte_Read_FaultClearReq())
+    {
+        s_faultLatched = false;
+        Rte_Write_FaultClearReq(false);
     }
 
     /* 2) SW2 press edge: toggle NORMAL <-> ECO when not fault-latched */

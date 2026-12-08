@@ -36,6 +36,7 @@
 								<option id="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries.381482853" name="Libraries support" superClass="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries" useByScannerDiscovery="false" value="com.nxp.s32ds.cle.arm.mbs.arm32.bare.tool.c.compiler.option.target.libraries.newlib_nano_noio" valueType="enumerated"/>
 								<option IS_BUILTIN_EMPTY="false" IS_VALUE_EMPTY="false" id="gnu.c.compiler.option.include.paths.1952533359" name="Include paths (-I)" superClass="gnu.c.compiler.option.include.paths" useByScannerDiscovery="false" valueType="includePath">
 									<listOptionValue builtIn="false" value="../RTD/include"/>
+									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/src/bsw/services&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/src/bsw/ecual&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/src/rte&quot;"/>
 									<listOptionValue builtIn="false" value="&quot;${ProjDirPath}/src/app&quot;"/>
@@ -233,10 +234,10 @@
 		<COND_TOOLCHAIN_CUSTOM_OPTION/>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.internal.core.toolchainScriptProfile">
-		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.dem;platform.driver.gpt;platform.driver.Platform;platform.driver.cdd_i2c;platform.driver.clock;platform.driver.adc;platform.driver.osif;platform.driver.mcu;platform.driver.port;platform.driver.mcl;platform.driver.pwm;platform.driver.dio</COND_TOOLCHAIN_COMPONENTS_OPTION>
+		<COND_TOOLCHAIN_COMPONENTS_OPTION>COPY=platform.driver.Platform;platform.driver.clock;platform.driver.adc;platform.driver.osif;platform.driver.mcu;platform.driver.port;platform.driver.pwm;platform.driver.cache;platform.driver.dio;platform.driver.dem;platform.driver.gpt;platform.driver.mem_43_infls;platform.driver.cdd_i2c;platform.driver.Can_43_FLEXCAN;platform.driver.uart;platform.driver.mcl</COND_TOOLCHAIN_COMPONENTS_OPTION>
 	</storageModule>
 	<storageModule moduleId="com.nxp.s32ds.cle.uct.core">
-		<sdkComponents>platform.driver.Platform;platform.driver.det;platform.driver.rte_platform;platform.driver.clock;platform.driver.rte_mcu;platform.driver.adc;platform.driver.rte_adc;platform.driver.osif;platform.driver.rte_osif;platform.driver.mcu;platform.driver.port;platform.driver.rte_port;platform.driver.pwm;platform.driver.rte_pwm;platform.driver.mcl;platform.driver.rte_mcl;platform.driver.dio;platform.driver.rte_dio;platform.driver.dem;platform.driver.rte_dem;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.cdd_i2c;platform.driver.rte_i2c</sdkComponents>
+		<sdkComponents>platform.driver.det;platform.driver.Can_43_FLEXCAN;platform.driver.rte_can;platform.driver.Platform;platform.driver.rte_platform;platform.driver.clock;platform.driver.rte_mcu;platform.driver.adc;platform.driver.rte_adc;platform.driver.osif;platform.driver.rte_osif;platform.driver.mcu;platform.driver.port;platform.driver.rte_port;platform.driver.pwm;platform.driver.rte_pwm;platform.driver.mcl;platform.driver.rte_mcl;platform.driver.cache;platform.driver.dio;platform.driver.rte_dio;platform.driver.dem;platform.driver.rte_dem;platform.driver.gpt;platform.driver.rte_gpt;platform.driver.mem_43_infls;platform.driver.rte_mem_43_infls;platform.driver.cdd_i2c;platform.driver.rte_i2c;platform.driver.uart;platform.driver.rte_uart</sdkComponents>
 	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.internal.ui.text.commentOwnerProjectMappings"/>
 </cproject>

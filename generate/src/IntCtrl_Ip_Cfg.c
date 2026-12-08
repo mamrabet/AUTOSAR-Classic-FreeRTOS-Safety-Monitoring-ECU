@@ -69,10 +69,11 @@ extern "C"{
 /* List of configurations for interrupts  */
 static const IntCtrl_Ip_IrqConfigType aIrqConfiguration[] = {
     {PIT0_IRQn, (boolean)TRUE, 1U, &PIT_0_ISR},
+    {LPUART6_IRQn, (boolean)TRUE, 6U, &LPUART_UART_IP_6_IRQHandler},
 };
 /* Configuration structure for interrupt controller */
 const IntCtrl_Ip_CtrlConfigType intCtrlConfig = {
-    1U,
+    2U,
     aIrqConfiguration
 };
 #define PLATFORM_STOP_SEC_CONFIG_DATA_UNSPECIFIED

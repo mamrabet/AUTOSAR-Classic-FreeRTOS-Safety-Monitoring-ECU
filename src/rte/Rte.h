@@ -24,7 +24,11 @@ bool Rte_Read_ThermalWarning(void);
 void Rte_Write_ImpactDetected(bool isImpact);
 bool Rte_Read_ImpactDetected(void);
 
-/* Client-Server calls to ECU Abstraction Layer (IoHwAb) */
+void Rte_Write_FaultClearReq(bool clearReq);
+bool Rte_Read_FaultClearReq(void);
+
+/* Client-Server calls to BSW Services (Dem) & ECU Abstraction Layer (IoHwAb) */
+void Rte_Call_Dem_ReportEvent(AppDem_EventIdType eventId, bool failed);
 void Rte_Call_IoHwAb_SetLed(Led_ColorType color, bool isOn);
 void Rte_Call_IoHwAb_SetLedRgb(uint8_t redPct, uint8_t greenPct, uint8_t bluePct);
 bool Rte_Call_IoHwAb_IsButtonPressed(IoHwAb_ButtonIdType btnId);

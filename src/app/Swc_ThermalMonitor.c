@@ -56,4 +56,5 @@ void Swc_ThermalMonitor_Run100ms(void)
     }
 
     Rte_Write_ThermalWarning(s_isWarningActive);
+    Rte_Call_Dem_ReportEvent(DEM_EVENT_THERMAL_WARN, s_isWarningActive);
 }

@@ -49,7 +49,10 @@ extern "C" {
 #include "Pwm.h"
 #include "Adc.h"
 #include "CDD_I2c.h"
-#include "CDD_I2c.h"
+#include "CDD_Uart.h"
+#include "Mem_43_INFLS.h"
+#include "AppDem.h"
+#include "AppCom.h"
 
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
@@ -111,6 +114,11 @@ int main(void)
 
     /* Initialize the clock tree and apply PLL as system clock */
     Mcu_InitClock(McuClockSettingConfig_0);
+    while (MCU_PLL_LOCKED != Mcu_GetPllStatus())
+    {
+        /* Wait for 160 MHz PLL to lock */
+    }
+    Mcu_DistributePllClock();
 
     /* Apply a mode configuration */
     Mcu_SetMode(McuModeSettingConf);
@@ -123,8 +131,12 @@ int main(void)
     Pwm_Init(&Pwm_Config);
     Adc_Init(&Adc_Config);
     I2c_Init(&I2c_Config);
+    Uart_Init(NULL_PTR);
+    Mem_43_INFLS_Init(NULL_PTR);
 
     IoHwAb_Init();
+    AppDem_Init();
+    AppCom_Init();
     Rte_Init();
     Os_Tasks_InitAndStart();
 

@@ -1,5 +1,6 @@
 #include "Rte.h"
 #include "IoHwAb.h"
+#include "AppDem.h"
 #include "FreeRTOS.h"
 #include "semphr.h"
 
@@ -18,6 +19,7 @@ static uint8_t           s_loadPercent   = 0U;
 static int16_t           s_tempDeciC     = 250;
 static bool              s_thermalWarn   = false;
 static bool              s_impactDetect  = false;
+static bool              s_faultClearReq = false;
 
 void Rte_Init(void)
 {
@@ -142,6 +144,31 @@ bool Rte_Read_ImpactDetected(void)
         xSemaphoreGive(s_rteMutex);
     }
     return val;
+}
+
+void Rte_Write_FaultClearReq(bool clearReq)
+{
+    if (xSemaphoreTake(s_rteMutex, portMAX_DELAY) == pdTRUE)
+    {
+        s_faultClearReq = clearReq;
+        xSemaphoreGive(s_rteMutex);
+    }
+}
+
+bool Rte_Read_FaultClearReq(void)
+{
+    bool val = false;
+    if (xSemaphoreTake(s_rteMutex, portMAX_DELAY) == pdTRUE)
+    {
+        val = s_faultClearReq;
+        xSemaphoreGive(s_rteMutex);
+    }
+    return val;
+}
+
+void Rte_Call_Dem_ReportEvent(AppDem_EventIdType eventId, bool failed)
+{
+    AppDem_ReportEvent(eventId, failed);
 }
 
 void Rte_Call_IoHwAb_SetLed(Led_ColorType color, bool isOn)

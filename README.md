@@ -22,21 +22,25 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 +-------------------------------------------------------+
 | RTE (src/rte/)               | Mutex-safe Rte_* API   |
 +-------------------------------------------------------+
-| ECU Abstraction (IoHwAb)     | P3T1750, FXLS8964, I/O |
+| BSW Services (src/bsw/services/)                      |
+|   UartCli (CLI) | AppDem (DTC NVM) | AppCom (CAN)     |
 +-------------------------------------------------------+
-| FreeRTOS Kernel (src/os/)    | 10 / 50 / 100 ms tasks |
+| ECU Abstraction (src/bsw/ecual/)                      |
+|   IoHwAb (P3T1750, FXLS8964, I/O) | CanIf (Callbacks) |
++-------------------------------------------------------+
+| FreeRTOS Kernel (src/os/)    | 10/50/100 ms + Task_Cli|
 +-------------------------------------------------------+
 | MCAL (NXP RTD Drivers)       | Mcu, Port, Dio, Gpt,   |
-|                              | Platform, Mcl, Pwm,    |
-|                              | Adc, I2c               |
+|   Platform, Mcl, Pwm, Adc, I2c, Uart, Mem_43_INFLS,   |
+|   Can_43_FLEXCAN                                      |
 +-------------------------------------------------------+
 | Hardware (S32K344 Silicon)   | Cortex-M7 Lockstep     |
 +-------------------------------------------------------+
 ```
 
-## Implemented Features (M0–M3)
+## Implemented Features (M0–M4)
 
-- **Real-Time Multitasking (`FreeRTOS`):** Preemptive `10 ms` (Prio 3), `50 ms` (Prio 2), and `100 ms` (Prio 1) periodic tasks using `vTaskDelayUntil`, mutex-protected `RTE` signals, and stack-overflow / malloc-failed safety hooks.
+- **Real-Time Multitasking (`FreeRTOS`):** Preemptive `10 ms` (Prio 3), `50 ms` (Prio 2), `100 ms` (Prio 1), and event-driven `Task_Cli` (Prio 1) tasks using `vTaskDelayUntil`, mutex-protected `RTE` signals, and stack-overflow / malloc-failed safety hooks.
 - **Sensors & Actuators (`MCAL` + `ECUAL`):**
   - **Potentiometer (`ADC0_P7`):** 14-bit SAR ADC scaled to `0–100%` load demand.
   - **RGB LED (`eMIOS_1` CH12/13/14 + CH23 Bus A):** 1 kHz synchronized PWM color mixing and breathing animations.
@@ -44,7 +48,11 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 - **ECU State Machine (`Swc_ModeManager` + `Swc_HmiLed`):**
   - `NORMAL` (Green) ↔ `ECO` (Blue) via **SW2**, brightness tracking load demand.
   - `WARNING` (Yellow breathing) on high temperature (`>= 34.0 °C`) or high load (`>= 80%`) with hysteresis recovery.
-  - `SAFE_STATE` (Fast Red flashing) latched on impact (`>= 2.5g`), cleared via **SW3**.
+  - `SAFE_STATE` (Fast Red flashing) latched on impact (`>= 2.5g`), cleared via **SW3** or `CLEAR_DTC`.
+- **Diagnostics & Networking (`BSW Services` + `MCAL`):**
+  - **Diagnostic CLI (`LPUART_6` @ `115200 8N1`):** Interrupt-driven RX (`LPUART6_IRQn` → FreeRTOS Queue) supporting `HELP`, `READ_LIVE`, `INJECT_FAULT`, `READ_DTC`, `CLEAR_DTC`, and `CAN_TEST`.
+  - **Persistent DTC Memory (`AppDem` + `Mem_43_INFLS`):** Stores ISO-14229-style DTC status bytes and occurrence counters in internal Data Flash (`0x10000000`) with magic + XOR checksum validation across power cycles.
+  - **FlexCAN Internal Loopback (`AppCom` + `CanIf` + `Can_43_FLEXCAN`):** Packs live ECU mode, temperature, load, flags, rolling counter, and XOR checksum into 8-byte Standard CAN frame `0x120` and verifies hardware TX/RX loopback via `CAN_TEST`.
 
 ## Milestones
 
@@ -52,6 +60,6 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 - [x] **M1:** MCAL Basics (`v0.1-mcal`)
 - [x] **M2:** FreeRTOS + AUTOSAR Layers (`v0.2-freertos-rte`)
 - [x] **M3:** Sensors & ECU Logic (`v0.3-sensors`)
-- [ ] **M4:** Diagnostics & Networking (`v0.4-diagnostics`)
+- [x] **M4:** Diagnostics & Networking (`v0.4-diagnostics`)
 - [ ] **M5:** Functional Safety (`v0.5-safety`)
 - [ ] **M6:** Performance Benchmarking (`v1.0-benchmark`)

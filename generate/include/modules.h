@@ -101,7 +101,7 @@ extern "C" {
 /** 
 * @brief This constant used for other modules to check if CAN_43_FLEXCAN is present in the project.   
 */
-#define USE_CAN_43_FLEXCAN_MODULE              (STD_OFF)
+#define USE_CAN_43_FLEXCAN_MODULE              (STD_ON)
 
 /** 
 * @brief This constant used for other modules to check if CAN_43_CANEXCEL is present in the project.   
@@ -291,7 +291,7 @@ extern "C" {
 /** 
 * @brief This constant used for other modules to check if MEM_43_INFLS is present in the project.   
 */
-#define USE_MEM_43_INFLS_MODULE     (STD_OFF)
+#define USE_MEM_43_INFLS_MODULE     (STD_ON)
 
 /** 
 * @brief This constant used for other modules to check if OCU is present in the project.   
@@ -361,7 +361,7 @@ extern "C" {
 /** 
 * @brief This constant used for other modules to check if UART is present in the project.   
 */
-#define USE_UART_MODULE             (STD_OFF)
+#define USE_UART_MODULE             (STD_ON)
 
 /** 
 * @brief This constant used for other modules to check if WDG is present in the project.   
