@@ -243,6 +243,17 @@ extern "C"{
 *
 */
 #define DioConf_DioChannel_BTN_SW3  ((uint16)0x003aU)
+/* ---------- DioPort_2 ---------- */
+
+/**
+* @brief          Symbolic name for the port DioPort_2.
+*/
+#define DioConf_DioPort_DioPort_2  ((uint8)0x09U)
+/**
+* @brief          Symbolic name for the channel ACC_WAKE_UP.
+*
+*/
+#define DioConf_DioChannel_ACC_WAKE_UP  ((uint16)0x0098U)
 
 /*=================================================================================================
 *                                             ENUMS

@@ -45,7 +45,11 @@ extern "C" {
 #include "Platform.h"
 #include "Rte.h"
 #include "Os_Tasks.h"
-
+#include "CDD_Mcl.h"
+#include "Pwm.h"
+#include "Adc.h"
+#include "CDD_I2c.h"
+#include "CDD_I2c.h"
 
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
@@ -109,11 +113,17 @@ int main(void)
     Mcu_InitClock(McuClockSettingConfig_0);
 
     /* Apply a mode configuration */
-    Mcu_SetMode(McuModeSettingConf_0);
+    Mcu_SetMode(McuModeSettingConf);
 
     /* Initialize all pins using the Port driver */
     Port_Init(NULL_PTR);
     Platform_Init(NULL_PTR);
+
+    Mcl_Init(&Mcl_Config);
+    Pwm_Init(&Pwm_Config);
+    Adc_Init(&Adc_Config);
+    I2c_Init(&I2c_Config);
+
     IoHwAb_Init();
     Rte_Init();
     Os_Tasks_InitAndStart();

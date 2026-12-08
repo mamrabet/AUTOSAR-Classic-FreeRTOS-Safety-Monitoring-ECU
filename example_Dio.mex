@@ -42,34 +42,46 @@
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="SIUL2" signal="gpio, 29" pin_num="M3" pin_signal="PTA29">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SIUL2" signal="gpio, 50" pin_num="R1" pin_signal="PTB18">
-                     <pin_features>
-                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SIUL2" signal="gpio, 30" pin_num="P3" pin_signal="PTA30">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
-                  <pin peripheral="SIUL2" signal="gpio, 31" pin_num="P1" pin_signal="PTA31">
-                     <pin_features>
-                        <pin_feature name="direction" value="OUTPUT"/>
-                     </pin_features>
-                  </pin>
                   <pin peripheral="SIUL2" signal="gpio, 58" pin_num="R9" pin_signal="PTB26">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
                      </pin_features>
                   </pin>
+                  <pin peripheral="eMIOS_1" signal="emios_1_ch_12_h" pin_num="M3" pin_signal="PTA29">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="eMIOS_1" signal="emios_1_ch_13_h" pin_num="P3" pin_signal="PTA30">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="eMIOS_1" signal="emios_1_ch_14_h" pin_num="P1" pin_signal="PTA31">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="ADC0" signal="adc0_p7" pin_num="B3" pin_signal="PTA9"/>
                   <pin peripheral="SIUL2" signal="gpio, 51" pin_num="R2" pin_signal="PTB19">
                      <pin_features>
                         <pin_feature name="direction" value="INPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPI2C1" signal="lpi2c1_sda" pin_num="C12" pin_signal="PTC6">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="LPI2C1" signal="lpi2c1_scl" pin_num="B12" pin_signal="PTC7">
+                     <pin_features>
+                        <pin_feature name="direction" value="INPUT/OUTPUT"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="SIUL2" signal="gpio, 152" pin_num="A8" pin_signal="PTE24">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="InitValue" value="state_0"/>
                      </pin_features>
                   </pin>
                </pins>
@@ -404,20 +416,120 @@
                   <data type="Version">1.0.0</data>
                </feature>
             </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.adc" description="adc is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.adc" description="An unsupported version of the adc in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.mcl" description="mcl is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.mcl" description="An unsupported version of the mcl in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.pwm" description="Pwm is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.pwm" description="An unsupported version of the Pwm in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.cdd_i2c" description="I2c is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.cdd_i2c" description="An unsupported version of the I2c in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.dem" description="Dem is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.dem" description="An unsupported version of the Dem in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
          </dependencies>
          <generated_project_files>
             <file path="board/Siul2_Port_Ip_Cfg.c" update_enabled="true"/>
             <file path="board/Siul2_Port_Ip_Cfg.h" update_enabled="true"/>
             <file path="board/Tspc_Port_Ip_Cfg.c" update_enabled="true"/>
             <file path="board/Tspc_Port_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Ipw_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Sar_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Sar_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Adc_Sar_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Bctu_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Bctu_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Bctu_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_I2c_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_I2c_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/CDD_I2c_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_I2c_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Mcl_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Mcl_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/CDD_Mcl_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Cache_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Cache_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Clock_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Dem_IntErrId.h" update_enabled="true"/>
             <file path="generate/include/DeviceDefinition.h" update_enabled="true"/>
             <file path="generate/include/Dio_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Dma_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Dma_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Dma_Ip_Cfg_DeviceRegistersV3.h" update_enabled="true"/>
+            <file path="generate/include/Dma_Ip_Cfg_Devices.h" update_enabled="true"/>
+            <file path="generate/include/Dma_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Emios_Gpt_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Mcl_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Emios_Pwm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Etpu_Pwm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/FlexPwm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_I2c_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_I2c_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_I2c_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Mcl_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Mcl_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Mcl_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Mcl_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Flexio_Pwm_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Gpt_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Gpt_Ipw_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Gpt_PBcfg.h" update_enabled="true"/>
@@ -427,6 +539,14 @@
             <file path="generate/include/IntCtrl_Ip_CfgDefines.h" update_enabled="true"/>
             <file path="generate/include/Intm_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Intm_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Lcu_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Lcu_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Lcu_Ip_Features.h" update_enabled="true"/>
+            <file path="generate/include/Lcu_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Lcu_Ip_Regs.h" update_enabled="true"/>
+            <file path="generate/include/Lpi2c_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Lpi2c_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Lpi2c_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Mcu_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Mcu_Ipw_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Mcu_PBcfg.h" update_enabled="true"/>
@@ -445,12 +565,18 @@
             <file path="generate/include/Power_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Power_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Power_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_Ipw_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Pwm_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Ram_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Rtc_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Rtc_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Rtc_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Sdadc_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Sdadc_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Sdadc_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Dio_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Port_Ip_Defines.h" update_enabled="true"/>
             <file path="generate/include/Siul2_Port_Ip_PBcfg.h" update_enabled="true"/>
@@ -460,17 +586,43 @@
             <file path="generate/include/Stm_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_CfgDefines.h" update_enabled="true"/>
+            <file path="generate/include/Trgmux_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Trgmux_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Trgmux_Ip_Cfg_DeviceRegisters.h" update_enabled="true"/>
+            <file path="generate/include/Trgmux_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Tspc_Port_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/modules.h" update_enabled="true"/>
+            <file path="generate/src/Adc_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Adc_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Adc_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Adc_Sar_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Bctu_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_I2c_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_I2c_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_I2c_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_Mcl_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/CDD_Mcl_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Clock_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Dio_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Dma_Ip_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Dma_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Emios_Gpt_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Emios_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Emios_Pwm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Etpu_Pwm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/FlexPwm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Flexio_I2c_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Flexio_Mcl_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Flexio_Pwm_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Gpt_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Gpt_Ipw_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Gpt_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Igf_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/IntCtrl_Ip_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Lcu_Ip_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Lcu_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Lpi2c_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Mcu_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Mcu_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Mpu_M7_Ip_Cfg.c" update_enabled="true"/>
@@ -482,11 +634,15 @@
             <file path="generate/src/Port_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Power_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Power_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Pwm_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Ram_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Rtc_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Sdadc_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Siul2_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Stm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Trgmux_Ip_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Trgmux_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Tspc_Port_Ip_PBcfg.c" update_enabled="true"/>
          </generated_project_files>
          <peripherals_profile>
@@ -613,6 +769,20 @@
                                     <struct name="1">
                                        <setting name="Name" value="BTN_SW3"/>
                                        <setting name="DioChannelId" value="10"/>
+                                       <setting name="PDACSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="DioChannelEcucPartitionRef"/>
+                                    </struct>
+                                 </array>
+                                 <array name="DioChannelGroup"/>
+                                 <array name="DioPortEcucPartitionRef"/>
+                              </struct>
+                              <struct name="2">
+                                 <setting name="Name" value="DioPort_2"/>
+                                 <setting name="DioPortId" value="9"/>
+                                 <array name="DioChannel">
+                                    <struct name="0">
+                                       <setting name="Name" value="ACC_WAKE_UP"/>
+                                       <setting name="DioChannelId" value="8"/>
                                        <setting name="PDACSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
                                        <array name="DioChannelEcucPartitionRef"/>
                                     </struct>
@@ -794,6 +964,69 @@
                                        <setting name="PortPinInvertControl" value="false"/>
                                        <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
                                        <setting name="PortPinId" value="6"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                       <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
+                                       <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <setting name="ImcrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="IGFSettings"/>
+                                       <array name="PortPinEcucPartitionRef"/>
+                                    </struct>
+                                    <struct name="6">
+                                       <setting name="Name" value="PortPin_6"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="7"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                       <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
+                                       <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <setting name="ImcrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="IGFSettings"/>
+                                       <array name="PortPinEcucPartitionRef"/>
+                                    </struct>
+                                    <struct name="7">
+                                       <setting name="Name" value="PortPin_7"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="8"/>
+                                       <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
+                                       <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
+                                       <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <setting name="ImcrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
+                                       <array name="IGFSettings"/>
+                                       <array name="PortPinEcucPartitionRef"/>
+                                    </struct>
+                                    <struct name="8">
+                                       <setting name="Name" value="PortPin_8"/>
+                                       <setting name="PortPinPue" value="false"/>
+                                       <setting name="PortPinPus" value="false"/>
+                                       <setting name="PortPinSafeMode" value="false"/>
+                                       <setting name="PortPinDse" value="false"/>
+                                       <setting name="PortPinWithReadBack" value="false"/>
+                                       <setting name="PortPinPke" value="false"/>
+                                       <setting name="PortPinIfe" value="false"/>
+                                       <setting name="PortPinDirectionChangeable" value="true"/>
+                                       <setting name="PortPinModeChangeable" value="true"/>
+                                       <setting name="PortPinInvertControl" value="false"/>
+                                       <setting name="PortPinSiul2Instance" value="SIUL2_0"/>
+                                       <setting name="PortPinId" value="9"/>
                                        <setting name="PortPinInitialMode" value="PORT_GPIO_MODE"/>
                                        <setting name="OBEGroupSelect" value="NO_OBE_GROUP"/>
                                        <setting name="MscrPdacSlot" value="VIRTUAL_WRAPPER_PDAC0"/>
@@ -1242,7 +1475,7 @@
                            <array name="McuDemEventParameterRefs"/>
                            <array name="McuModeSettingConf">
                               <struct name="0">
-                                 <setting name="Name" value="McuModeSettingConf_0"/>
+                                 <setting name="Name" value="McuModeSettingConf"/>
                                  <setting name="McuMode" value="0"/>
                                  <setting name="McuPowerMode" value="RUN"/>
                                  <setting name="McuMainCoreSelect" value="CM7_0"/>
@@ -1250,7 +1483,7 @@
                                  <setting name="McuEnableSleepOnExit" value="false"/>
                                  <array name="McuPowerEcucPartitionRef"/>
                                  <struct name="McuPartitionConfiguration">
-                                    <setting name="Name" value="McuPartitionConfiguration"/>
+                                    <setting name="Name" value="McuPartitionConfiguration0"/>
                                     <struct name="McuPartition0Config">
                                        <setting name="Name" value="McuPartition0Config"/>
                                        <setting name="McuPartitionUnderMcuControl" value="true"/>
@@ -1306,7 +1539,7 @@
                                           <setting name="Name" value="McuPeripheral_3"/>
                                           <setting name="McuPeripheralName" value="EMIOS_1"/>
                                           <setting name="McuModeEntrySlot" value="PRTN0_COFB1_REQ35"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="4">
                                           <setting name="Name" value="McuPeripheral_4"/>
@@ -1330,7 +1563,7 @@
                                           <setting name="Name" value="McuPeripheral_7"/>
                                           <setting name="McuPeripheralName" value="ADC_0"/>
                                           <setting name="McuModeEntrySlot" value="PRTN0_COFB1_REQ40"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="8">
                                           <setting name="Name" value="McuPeripheral_8"/>
@@ -1642,7 +1875,7 @@
                                           <setting name="Name" value="McuPeripheral_59"/>
                                           <setting name="McuPeripheralName" value="LPI2C_1"/>
                                           <setting name="McuModeEntrySlot" value="PRTN1_COFB2_REQ85"/>
-                                          <setting name="McuPeripheralClockEnable" value="false"/>
+                                          <setting name="McuPeripheralClockEnable" value="true"/>
                                        </struct>
                                        <struct name="60">
                                           <setting name="Name" value="McuPeripheral_60"/>
@@ -1923,7 +2156,7 @@
                                     </array>
                                  </struct>
                                  <struct name="McuDcmGprConfiguration">
-                                    <setting name="Name" value="McuDcmGprConfiguration"/>
+                                    <setting name="Name" value="McuDcmGprConfiguration0"/>
                                     <setting name="McuDcmGprUnderMcuControl" value="false"/>
                                     <setting name="McuBootBaseAddress" value="0"/>
                                     <setting name="McuPMC_TRIM_RGM_DCF_BYP_STDBY_EXTControl" value="false"/>
@@ -2413,6 +2646,834 @@
                               <array name="PlatformNvicEcucPartitionRef"/>
                            </struct>
                         </array>
+                     </config_set>
+                  </instance>
+                  <instance name="Adc" uuid="97404e15-f7d6-4078-9aed-4015ec017769" type="Adc" type_id="Adc" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Adc">
+                        <setting name="Name" value="Adc"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="AdcConfigSet">
+                           <setting name="Name" value="AdcConfigSet"/>
+                           <array name="AdcHwUnit">
+                              <struct name="0">
+                                 <setting name="Name" value="AdcHwUnit_0"/>
+                                 <setting name="AdcHwUnitId" value="ADC0"/>
+                                 <setting name="AdcLogicalUnitId" value="0"/>
+                                 <setting name="AdcTransferType" value="ADC_INTERRUPT"/>
+                                 <array name="AdcDmaChannelId"/>
+                                 <array name="AdcCountingDmaChannelId"/>
+                                 <array name="AdcClockSource"/>
+                                 <array name="AdcPrescale"/>
+                                 <setting name="AdcAltPrescale" value="2"/>
+                                 <setting name="AdcCalibrationPrescale" value="2"/>
+                                 <setting name="AdcHighSpeedEnable" value="false"/>
+                                 <setting name="AdcAltHighSpeedEnable" value="false"/>
+                                 <setting name="AdcPowerDownDelay" value="0"/>
+                                 <setting name="AdcAltPowerDownDelay" value="0"/>
+                                 <setting name="AdcMuxDelay" value="0"/>
+                                 <setting name="AdcAutoClockOff" value="false"/>
+                                 <setting name="AdcBypassSampling" value="false"/>
+                                 <setting name="AdcHwUnitOverwriteEn" value="false"/>
+                                 <setting name="AdcPresamplingInternalSignal0" value="VREFL"/>
+                                 <setting name="AdcPresamplingInternalSignal1" value="VREFL"/>
+                                 <setting name="AdcPresamplingInternalSignal2" value="VREFL"/>
+                                 <setting name="AdcHwUnitUsrOffset" value="0"/>
+                                 <setting name="AdcHwUnitUsrGain" value="0"/>
+                                 <setting name="AdcHwUnitResolution" value="RESOLUTION_14"/>
+                                 <setting name="AdcHwUnitBypassResolution" value="false"/>
+                                 <setting name="AdcHwUnitDmaClearSource" value="DMA_REQ_CLEAR_ON_ACK"/>
+                                 <setting name="AdcSarHwUnitVref" value="53"/>
+                                 <struct name="SdAdcHwUnitSpecificConfiguration">
+                                    <setting name="Name" value="SdAdcHwUnitSpecificConfiguration_0"/>
+                                    <setting name="SdadcDecimaRate" value="DECIMATION_RATE_120"/>
+                                    <setting name="SdadcOutputSetDelay" value="0"/>
+                                    <setting name="SdadcFifoThreshold" value="0"/>
+                                    <setting name="SdadcCalibSkipped" value="16"/>
+                                    <setting name="SdadcCalibAverage" value="16"/>
+                                    <array name="SdAdcDspssSpecificConfiguration"/>
+                                 </struct>
+                                 <array name="AdcSelfTestThresholdConfiguration"/>
+                                 <array name="AdcNormalConvTimings"/>
+                                 <array name="AdcAlternateConvTimings"/>
+                                 <array name="AdcChannel">
+                                    <struct name="0">
+                                       <setting name="Name" value="AdcChannel_Pot"/>
+                                       <setting name="AdcLogicalChannelId" value="0"/>
+                                       <setting name="AdcChannelName" value="P7_ChanNum7"/>
+                                       <setting name="AdcChannelId" value="7"/>
+                                       <array name="AdcChannelConvTime"/>
+                                       <array name="AdcChannelLimitCheck"/>
+                                       <array name="AdcChannelHighLimit"/>
+                                       <array name="AdcChannelLowLimit"/>
+                                       <array name="AdcChannelRangeSelect"/>
+                                       <array name="AdcChannelRefVoltsrcHigh"/>
+                                       <array name="AdcChannelRefVoltsrcLow"/>
+                                       <array name="AdcChannelResolution"/>
+                                       <array name="AdcChannelSampTime"/>
+                                       <setting name="AdcEnablePresampling" value="false"/>
+                                       <setting name="AdcEnableThresholds" value="false"/>
+                                       <array name="AdcThresholdRegister"/>
+                                       <setting name="AdcWdogNotification" value="NULL_PTR"/>
+                                    </struct>
+                                 </array>
+                                 <array name="AdcGroup">
+                                    <struct name="0">
+                                       <setting name="Name" value="AdcGroup_Pot"/>
+                                       <setting name="AdcGroupAccessMode" value="ADC_ACCESS_MODE_SINGLE"/>
+                                       <setting name="AdcGroupConversionMode" value="ADC_CONV_MODE_ONESHOT"/>
+                                       <setting name="AdcGroupConversionType" value="ADC_CONV_TYPE_NORMAL"/>
+                                       <setting name="AdcGroupId" value="0"/>
+                                       <array name="AdcGroupPriority"/>
+                                       <array name="AdcGroupReplacement"/>
+                                       <setting name="AdcGroupTriggSrc" value="ADC_TRIGG_SRC_SW"/>
+                                       <setting name="AdcGroupHwTriggerSource" value="/Adc/Adc/AdcConfigSet/AdcHwTrigger_0"/>
+                                       <array name="AdcHwTrigSignal"/>
+                                       <array name="AdcHwTrigTimer"/>
+                                       <array name="AdcNotification"/>
+                                       <setting name="AdcExtraNotification" value="NULL_PTR"/>
+                                       <setting name="AdcDmaErrorNotification" value="NULL_PTR"/>
+                                       <setting name="AdcStreamingBufferMode" value="ADC_STREAM_BUFFER_LINEAR"/>
+                                       <setting name="AdcEnableOptimizeDmaStreamingGroups" value="false"/>
+                                       <setting name="AdcEnableHalfInterrupt" value="false"/>
+                                       <setting name="AdcStreamingNumSamples" value="1"/>
+                                       <setting name="AdcStreamResultGroup" value="false"/>
+                                       <setting name="AdcEnableChDisableChGroup" value="false"/>
+                                       <setting name="AdcWithoutInterrupts" value="true"/>
+                                       <setting name="AdcWithoutDma" value="false"/>
+                                       <setting name="AdcExtDMAChanEnable" value="false"/>
+                                       <struct name="AdcGroupConversionConfiguration">
+                                          <setting name="Name" value="AdcGroupConversionConfiguration"/>
+                                          <setting name="AdcGroupHardwareAverageEnable" value="false"/>
+                                          <setting name="AdcGroupHardwareAverageSelect" value="SAMPLES_4"/>
+                                          <setting name="AdcSamplingDuration0" value="20"/>
+                                          <setting name="AdcSamplingDuration1" value="20"/>
+                                          <setting name="AdcSamplingDuration2" value="22"/>
+                                       </struct>
+                                       <struct name="AdcAlternateGroupConvTimings">
+                                          <setting name="Name" value="AdcAlternateGroupConvTimings"/>
+                                          <setting name="AdcGroupAltHardwareAverageEnable" value="false"/>
+                                          <setting name="AdcGroupAltHardwareAverageSelect" value="SAMPLES_4"/>
+                                          <setting name="AdcAltGroupSamplingDuration0" value="22"/>
+                                          <setting name="AdcAltGroupSamplingDuration1" value="22"/>
+                                          <setting name="AdcAltGroupSamplingDuration2" value="22"/>
+                                       </struct>
+                                       <array name="AdcGroupDefinition">
+                                          <setting name="0" value="/Adc/Adc/AdcConfigSet/AdcHwUnit_0/AdcChannel_Pot"/>
+                                       </array>
+                                       <array name="AdcGroupEcucPartitionRef"/>
+                                    </struct>
+                                 </array>
+                                 <array name="AdcThresholdControl"/>
+                                 <array name="AdcHwUnitEcucPartitionRef"/>
+                              </struct>
+                           </array>
+                           <array name="AdcHwTrigger">
+                              <struct name="0">
+                                 <setting name="Name" value="AdcHwTrigger_0"/>
+                                 <setting name="AdcHwTrigSrc" value="BCTU_EMIOS_0_0"/>
+                              </struct>
+                           </array>
+                           <array name="BctuHwUnit"/>
+                        </struct>
+                        <struct name="AdcGeneral">
+                           <setting name="Name" value="AdcGeneral"/>
+                           <setting name="AdcDeInitApi" value="true"/>
+                           <setting name="AdcDevErrorDetect" value="false"/>
+                           <setting name="AdcEnableLimitCheck" value="true"/>
+                           <setting name="AdcEnableQueuing" value="true"/>
+                           <setting name="AdcPriorityQueueMaxDepth" value="1"/>
+                           <setting name="AdcEnableStartStopGroupApi" value="true"/>
+                           <setting name="AdcGrpNotifCapability" value="true"/>
+                           <setting name="AdcHwTriggerApi" value="false"/>
+                           <setting name="AdcPriorityImplementation" value="ADC_PRIORITY_NONE"/>
+                           <setting name="AdcReadGroupApi" value="true"/>
+                           <setting name="AdcResultAlignment" value="ADC_ALIGN_RIGHT"/>
+                           <setting name="AdcVersionInfoApi" value="true"/>
+                           <array name="AdcLowPowerStatesSupport"/>
+                           <array name="AdcPowerStateAsynchTransitionMode"/>
+                           <array name="AdcEcucPartitionRef"/>
+                           <array name="AdcKernelEcucPartitionRef"/>
+                           <array name="AdcPowerStateConfig"/>
+                        </struct>
+                        <array name="AdcHwConfiguration">
+                           <struct name="0">
+                              <setting name="Name" value="AdcHwConfiguration_0"/>
+                              <setting name="AdcHwConfiguredId" value="ADC0"/>
+                              <setting name="AdcNormalInterruptEnable" value="false"/>
+                              <setting name="AdcInjectedInterruptEnable" value="false"/>
+                              <setting name="AdcFifoFullInterruptEnable" value="false"/>
+                              <setting name="CtuFifoOfInterruptEnable" value="false"/>
+                              <setting name="WdgThresholdEnable" value="false"/>
+                              <setting name="DmaTransferEnable" value="false"/>
+                           </struct>
+                        </array>
+                        <struct name="AdcPublishedInformation">
+                           <setting name="Name" value="AdcPublishedInformation"/>
+                           <setting name="AdcChannelValueSigned" value="false"/>
+                           <setting name="AdcGroupFirstChannelFixed" value="false"/>
+                           <setting name="AdcMaxChannelResolution" value="8"/>
+                        </struct>
+                        <struct name="CommonPublishedInformation">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="ModuleId" value="123"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                           <setting name="VendorApiInfix" value=""/>
+                           <setting name="VendorId" value="43"/>
+                        </struct>
+                        <struct name="AutosarExt">
+                           <setting name="Name" value="AutosarExt"/>
+                           <setting name="AdcTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="AdcTimeoutVal" value="100000"/>
+                           <setting name="AdcSarEnable" value="true"/>
+                           <setting name="AdcSarIpDevErrorDetect" value="false"/>
+                           <setting name="SdadcEnable" value="false"/>
+                           <setting name="SdadcIpDevErrorDetect" value="false"/>
+                           <setting name="SdadcDspssEnable" value="false"/>
+                           <setting name="SdadcDspssErrorNotifCapability" value="false"/>
+                           <setting name="SdAdcDspssSchedMode" value="DSPSS_SAMPLE_THRESHOLD_MODE"/>
+                           <array name="SdadcDspssInitDmaChannelId"/>
+                           <setting name="BctuIpDevErrorDetect" value="false"/>
+                           <setting name="AdcMultiPartitionSupport" value="false"/>
+                           <setting name="AdcMaxPartitions" value="1"/>
+                           <setting name="AdcEnableGroupDependentChannelNames" value="false"/>
+                           <setting name="AdcBypassAbortChainCheck" value="false"/>
+                           <setting name="AdcConvTimeOnce" value="false"/>
+                           <setting name="AdcOptimizeOneShotHwTriggerConversions" value="false"/>
+                           <setting name="AdcOptimizeDmaStreamingGroups" value="false"/>
+                           <setting name="AdcPreSamplingOnce" value="true"/>
+                           <setting name="AdcEnableInitialNotification" value="false"/>
+                           <setting name="AdcEnableDmaTransferMode" value="false"/>
+                           <setting name="AdcEnableDmaErrorNotification" value="false"/>
+                           <setting name="AdcUseSoftwareInjectedGroups" value="false"/>
+                           <setting name="AdcUseHardwareNormalGroups" value="false"/>
+                           <setting name="AdcEnableUserModeSupport" value="false"/>
+                           <setting name="CtuEnableDmaTransferMode" value="false"/>
+                           <setting name="AdcSetHwUnitPowerModeApi" value="false"/>
+                           <setting name="AdcEnableChDisableChApi" value="false"/>
+                           <setting name="AdcGetInjectedConvStatusApi" value="false"/>
+                           <setting name="AdcEnableThresholdConfigurationApi" value="false"/>
+                           <setting name="AdcEnableCtuTrigAutosarExtApi" value="false"/>
+                           <setting name="AdcCtuHardwareTriggerOptimization" value="false"/>
+                           <setting name="AdcEnableCtuControlModeApi" value="false"/>
+                           <setting name="AdcEnableWatchdogApi" value="false"/>
+                           <setting name="AdcEnableSetChannel" value="false"/>
+                           <setting name="AdcEnableDualClockMode" value="false"/>
+                           <setting name="AdcEnableCalibration" value="false"/>
+                           <setting name="AdcEnableAsyncCalibration" value="false"/>
+                           <setting name="AdcSetUserGainAndOffset" value="false"/>
+                           <setting name="AdcEnableApplyCalibration" value="false"/>
+                           <setting name="AdcEnableSelfTest" value="false"/>
+                           <setting name="AdcEnableReadRawDataApi" value="false"/>
+                           <setting name="AdcEnableGroupStreamingResultReorder" value="false"/>
+                           <setting name="AdcSarEnableTempsenseApi" value="false"/>
+                           <setting name="AdcSarPowerOnTempSense" value="false"/>
+                           <setting name="AdcSarTempSenseVsupply" value="53"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Mcl" uuid="f60d4732-efbf-4b96-b49e-40cad9edc510" type="Mcl" type_id="Mcl" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Mcl">
+                        <setting name="Name" value="Mcl"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="MclGeneral">
+                           <setting name="Name" value="MclGeneral"/>
+                           <setting name="MclEnableDemReportErrorStatus" value="false"/>
+                           <setting name="MclEnableDevErrorDetect" value="false"/>
+                           <setting name="Mcl_VersionInfoApi" value="false"/>
+                           <setting name="MclEnableUserModeSupport" value="false"/>
+                           <setting name="MclEnableMultipartitionSupport" value="false"/>
+                           <setting name="MclEnableVirtualAddressMappingSupport" value="false"/>
+                           <struct name="MclDma">
+                              <setting name="Name" value="MclDma"/>
+                              <setting name="MclEnableDma" value="false"/>
+                           </struct>
+                           <struct name="MclCache">
+                              <setting name="Name" value="MclCache"/>
+                              <setting name="MclEnableCache" value="false"/>
+                           </struct>
+                           <struct name="MclTrgMux">
+                              <setting name="Name" value="MclTrgMux"/>
+                              <setting name="MclEnableTrgMux" value="false"/>
+                           </struct>
+                           <struct name="MclEmiosCommon">
+                              <setting name="Name" value="MclEmiosCommon"/>
+                              <setting name="MclEnableEmiosCommon" value="true"/>
+                           </struct>
+                           <struct name="MclFlexioCommon">
+                              <setting name="Name" value="MclFlexioCommon"/>
+                              <setting name="MclEnableFlexioCommon" value="false"/>
+                           </struct>
+                           <struct name="MclLcuConfig">
+                              <setting name="Name" value="MclLcu"/>
+                              <setting name="MclEnableLcu" value="false"/>
+                              <setting name="MclEnableLcuSyncFunc" value="false"/>
+                              <setting name="MclEnableLcuAsyncFunc" value="false"/>
+                           </struct>
+                        </struct>
+                        <struct name="MclConfig">
+                           <setting name="Name" value="MclConfig"/>
+                           <array name="MclVirtualMemorySection">
+                              <struct name="0">
+                                 <setting name="Name" value="MclVirtualMemorySection_0"/>
+                                 <setting name="MclVirtualAddressStart" value="0"/>
+                                 <setting name="MclVirtualAddressEnd" value="0xFF"/>
+                                 <setting name="MclPhysicalAddressStart" value="0"/>
+                                 <setting name="MclPhysicalAddressEnd" value="0xFF"/>
+                              </struct>
+                           </array>
+                           <array name="dmaLogicInstance_ConfigType">
+                              <struct name="0">
+                                 <setting name="Name" value="dmaLogicInstance_ConfigType_0"/>
+                                 <setting name="dmaLogicInstance_IdName" value="DMA_LOGIC_INST_0"/>
+                                 <setting name="dmaLogicInstance_hwId" value="DMA_IP_HW_INST_0"/>
+                                 <setting name="dmaLogicInstance_enDebug" value="false"/>
+                                 <setting name="dmaLogicInstance_enRoundRobin" value="false"/>
+                                 <setting name="dmaLogicInstance_enHaltAfterError" value="false"/>
+                                 <setting name="dmaLogicInstance_enChLinking" value="false"/>
+                                 <setting name="dmaLogicInstance_enGlMasterIdReplication" value="false"/>
+                                 <setting name="dmaLogicInstance_EcucPartitionRef" value=""/>
+                              </struct>
+                           </array>
+                           <array name="dmaLogicChannel_Type">
+                              <struct name="0">
+                                 <setting name="Name" value="dmaLogicChannel_Type_0"/>
+                                 <setting name="dmaLogicChannel_LogicName" value="DMA_LOGIC_CH_0"/>
+                                 <setting name="dmaLogicChannel_HwInstId" value="DMA_IP_HW_INST_0"/>
+                                 <setting name="dmaLogicChannel_HwChId" value="DMA_IP_HW_CH_0"/>
+                                 <setting name="dmaLogicChannel_InterruptCallback" value="NULL_PTR"/>
+                                 <setting name="dmaLogicChannel_ErrorInterruptCallback" value="NULL_PTR"/>
+                                 <setting name="dmaLogicChannel_EcucPartitionRef" value=""/>
+                                 <setting name="dmaLogicChannel_EnableGlobalConfig" value="false"/>
+                                 <setting name="dmaLogicChannel_EnableTransferConfig" value="false"/>
+                                 <setting name="dmaLogicChannel_EnableScatterGather" value="false"/>
+                                 <struct name="dmaLogicChannel_ConfigType">
+                                    <setting name="Name" value="dmaLogicChannel_ConfigType"/>
+                                    <struct name="dmaLogicChannel_GlobalConfigType">
+                                       <setting name="Name" value="dmaLogicChannel_GlobalConfigType"/>
+                                       <struct name="dmaLogicChannelConfig_GlobalControlType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_GlobalControlType"/>
+                                          <setting name="dmaGlobalControl_enMasterIdReplication" value="false"/>
+                                          <setting name="dmaGlobalControl_enBufferedWrites" value="false"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_GlobalRequestType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_GlobalRequestType"/>
+                                          <setting name="dmaGlobalRequest_enDmaRequest" value="false"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_GlobalInterruptType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_GlobalInterruptType"/>
+                                          <setting name="dmaGlobalInterrupt_enDmaErrorInterrupt" value="false"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_GlobalPriorityType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_GlobalPriorityType"/>
+                                          <setting name="dmaGlobalPriority_GroupPriority" value="DMA_IP_GROUP_PRIO0"/>
+                                          <setting name="dmaGlobalPriority_LevelPriority" value="DMA_IP_LEVEL_PRIO0"/>
+                                          <setting name="dmaGlobalPriority_enPreemption" value="false"/>
+                                          <setting name="dmaGlobalPriority_disPreempt" value="false"/>
+                                       </struct>
+                                    </struct>
+                                    <struct name="dmaLogicChannel_TransferConfigType">
+                                       <setting name="Name" value="dmaLogicChannel_TransferConfigType"/>
+                                       <struct name="dmaLogicChannelConfig_TransferControlType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_TransferControlType"/>
+                                          <setting name="dmaLogicChannelConfig_enDmaMajorInterrupt" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_enDmaHalfMajorInterrupt" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_disDmaAutoHwReq" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_enEndOfPacketSignal" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_bandwidthControl" value="DMA_IP_BWC_ENGINE_NO_STALL"/>
+                                          <setting name="dmaLogicChannelConfig_DestinationStoreAddressType" value=""/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_TransferSourceType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_TransferSourceType"/>
+                                          <setting name="dmaLogicChannelConfig_SourceSignedOffsetType" value="0"/>
+                                          <setting name="dmaLogicChannelConfig_SourceLastAddressAdjustmentType" value="0"/>
+                                          <setting name="dmaTransferConfig_TransferSizeType" value="DMA_IP_TRANSFER_SIZE_1_BYTE"/>
+                                          <setting name="dmaLogicChannelConfig_SourceModuloType" value="0"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_TransferDestinationType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_TransferDestinationType"/>
+                                          <setting name="dmaLogicChannelConfig_DestinationSignedOffsetType" value="0"/>
+                                          <setting name="dmaLogicChannelConfig_DestinationLastAddressAdjustmentType" value="0"/>
+                                          <setting name="dmaTransferConfig_TransferSizeType" value="DMA_IP_TRANSFER_SIZE_1_BYTE"/>
+                                          <setting name="dmaLogicChannelConfig_DestinationModuloType" value="0"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_TransferMinorLoopType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_TransferMinorLoopType"/>
+                                          <setting name="dmaLogicChannelConfig_enSourceOffset" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_enDestinationOffset" value="false"/>
+                                          <setting name="dmaLogicChannelConfig_OffsetValueType" value="0"/>
+                                          <setting name="dmaLogicChannelConfig_enMinorLoopLinkCh" value="false"/>
+                                          <setting name="dynamic_dmaLogicChannelConfig_MinorLoopLinkChValueType" value="/Mcl/Mcl/MclConfig/dmaLogicChannel_Type_0"/>
+                                          <setting name="dmaLogicChannelConfig_MinorLoopSizeType" value="0"/>
+                                       </struct>
+                                       <struct name="dmaLogicChannelConfig_TransferMajorLoopType">
+                                          <setting name="Name" value="dmaLogicChannelConfig_TransferMajorLoopType"/>
+                                          <setting name="dmaLogicChannelConfig_enMajorLoopLinkCh" value="false"/>
+                                          <setting name="dynamic_dmaLogicChannelConfig_MajorLoopLinkChValueType" value="/Mcl/Mcl/MclConfig/dmaLogicChannel_Type_0"/>
+                                          <setting name="dmaLogicChannelConfig_MajorLoopCountType" value="0"/>
+                                       </struct>
+                                    </struct>
+                                    <struct name="dmaLogicChannel_ScatterGatherConfigType">
+                                       <setting name="Name" value="dmaLogicChannel_ScatterGatherConfigType"/>
+                                       <array name="dmaLogicChannelConfig_ScatterGatherArrayType"/>
+                                    </struct>
+                                 </struct>
+                              </struct>
+                           </array>
+                           <array name="trgmuxInstaceList">
+                              <struct name="0">
+                                 <setting name="Name" value="trgmuxInstaceList_0"/>
+                                 <setting name="trgmuxHardwareInstance" value="TRGMUX_IP_HW_INST_0"/>
+                              </struct>
+                           </array>
+                           <array name="trgmuxLogicGroup">
+                              <struct name="0">
+                                 <setting name="Name" value="trgmuxLogicGroup_0"/>
+                                 <setting name="trgmuxLogicGroupHardwareInstance" value="TRGMUX_IP_HW_INST_0"/>
+                                 <setting name="trgmuxLogicGroup_Name" value="TRGMUX_IP_ADC12_0"/>
+                                 <setting name="trgmuxLogicGroup_Lock" value="false"/>
+                                 <array name="trgmuxLogicTrigger"/>
+                              </struct>
+                           </array>
+                           <array name="EmiosCommon">
+                              <struct name="0">
+                                 <setting name="Name" value="EmiosCommon_1"/>
+                                 <setting name="EmiosMclInstances" value="EMIOS_1"/>
+                                 <setting name="EmiosMclEnableFreezState" value="true"/>
+                                 <setting name="EmiosMclEnableGlobalTimeBase" value="true"/>
+                                 <setting name="EmiosMclClkDivVal" value="16"/>
+                                 <array name="EmiosCommonEcucPartitionRef"/>
+                                 <array name="EmiosMclMasterBus">
+                                    <struct name="0">
+                                       <setting name="Name" value="EMIOS_1_MasteBus0"/>
+                                       <setting name="EmiosMclMasterBusNumber" value="EMIOS_CH_23"/>
+                                       <setting name="EmiosMclMasterBusModeType" value="MCB_UP_COUNTER"/>
+                                       <setting name="EmiosMclDefaultPeriod" value="10000"/>
+                                       <setting name="EmiosMclFirstOffsetValue" value="0"/>
+                                       <setting name="EmiosMclMasterBusPrescaler" value="DIV_1"/>
+                                       <setting name="EmiosMclMasterBusAltPrescaler" value="DIV_1"/>
+                                       <setting name="EmiosMclChannelAllowDebugMode" value="true"/>
+                                       <setting name="EmiosMclPwmExclusiveAccess" value="true"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                           <array name="FlexioCommon">
+                              <struct name="0">
+                                 <setting name="Name" value="FlexioCommon_0"/>
+                                 <setting name="FlexioMclInstances" value="FLEXIO_0"/>
+                                 <setting name="FlexioDebugEnable" value="false"/>
+                                 <array name="FlexioMclLogicChannels">
+                                    <struct name="0">
+                                       <setting name="Name" value="FlexioMclLogicChannels_0"/>
+                                       <setting name="FlexioMclChannelId" value="CHANNEL_0"/>
+                                       <setting name="FlexioMclPinId" value="PIN_0"/>
+                                       <setting name="FlexioMclAddPinEnable" value="false"/>
+                                       <setting name="FlexioMclAddPinId" value="PIN_0"/>
+                                       <setting name="FlexioMclAddChannelEnable" value="false"/>
+                                       <setting name="FlexioMclAddChannelId" value="CHANNEL_0"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                           <array name="lcuConfiguration">
+                              <struct name="0">
+                                 <setting name="Name" value="lcuConfiguration"/>
+                                 <array name="lcuInstanceCfg">
+                                    <struct name="0" quick_selection="logicCell_default">
+                                       <setting name="Name" value="lcuInstanceCfg_0"/>
+                                       <setting name="lcuLogicInstance_LogicName" value="LCU_LOGIC_INSTANCE_0"/>
+                                       <setting name="lcuLogicInstance_HwInstID" value="LCU_IP_HW_INST_0"/>
+                                       <setting name="lcuLogicInstance_OperationMode" value="INTERRUPT"/>
+                                       <setting name="lcuLogicCell_UsingForceSignal" value="false"/>
+                                       <setting name="lcuLogicCell_UsingSyncSignal" value="false"/>
+                                       <array name="lcuLogicCellCfg_lst">
+                                          <struct name="0">
+                                             <setting name="Name" value="lcuLogicCellCfg_lst_0"/>
+                                             <setting name="lcuLogicCell_HwLcID" value="LCU_IP_HW_LC_0"/>
+                                             <setting name="lcuLogicCell_EcucPartitionRef" value=""/>
+                                             <setting name="lcuLogicCell_forceFilter" value="0"/>
+                                             <setting name="lcuLogicCell_usingCombinationalForcePath" value="false"/>
+                                             <setting name="lcuLogicCell_usingForcePolarity" value="false"/>
+                                             <setting name="lcuLogicCell_SwSyncSel" value="LCU_IP_SYNC_SEL_INPUT0"/>
+                                             <setting name="lcuLogicCell_SwOverrideMode" value="LCU_IP_SW_SYNC_IMMEDIATE"/>
+                                             <array name="lcuLogicCell_ForceSignalCfg">
+                                                <struct name="0">
+                                                   <setting name="Name" value="lcuLogicCell_ForceSignalCfg_0"/>
+                                                   <setting name="lcuLogicCell_ForceSignalSelect" value="LCU_IP_FORCE_SEL_INPUT0"/>
+                                                   <setting name="lcuLogicCell_combEnable" value="false"/>
+                                                   <setting name="lcuLogicCell_forcePol" value="false"/>
+                                                </struct>
+                                             </array>
+                                          </struct>
+                                       </array>
+                                    </struct>
+                                 </array>
+                                 <array name="mclLcuInputConfiguration">
+                                    <struct name="0">
+                                       <setting name="Name" value="mclLcuInputConfiguration_0"/>
+                                       <setting name="lcuLogicInput_LogicName" value="LCU_LOGIC_INPUT_0"/>
+                                       <setting name="lcuLogicInput_HwInstID" value="LCU_IP_HW_INST_0"/>
+                                       <setting name="lcuLogicInput_HwLcID" value="LCU_IP_HW_LC_0"/>
+                                       <setting name="lcuLogicInput_HwInputID" value="LCU_IP_HW_INPUT_0"/>
+                                       <setting name="lcuLogicInput_MuxSelect" value="LCU_IP_MUX_SEL_LOGIC_0"/>
+                                       <setting name="lcuLogicInput_UsingSwOverride" value="false"/>
+                                       <setting name="lcuLogicInput_SwOverrideValue" value="LCU_IP_SW_OVERRIDE_LOGIC_LOW"/>
+                                    </struct>
+                                 </array>
+                                 <array name="mclLcuOutputConfiguration">
+                                    <struct name="0">
+                                       <setting name="Name" value="mclLcuOutputConfiguration_0"/>
+                                       <setting name="lcuLogicOutput_LogicName" value="LCU_LOGIC_OUTPUT_0"/>
+                                       <setting name="lcuLogicOutput_HwInstID" value="LCU_IP_HW_INST_0"/>
+                                       <setting name="lcuLogicOutput_HwLcID" value="LCU_IP_HW_LC_0"/>
+                                       <setting name="lcuLogicOutput_HwOutputID" value="LCU_IP_HW_OUTPUT_0"/>
+                                       <setting name="lcuLogicOutput_LutControl" value="0"/>
+                                       <setting name="lcuLogicOutput_LutRiseFilter" value="0"/>
+                                       <setting name="lcuLogicOutput_LutFallFilter" value="0"/>
+                                       <setting name="lcuLogicOutput_InterruptCallback" value="NULL_PTR"/>
+                                       <setting name="lcuLogicOutput_DebugMode" value="false"/>
+                                       <setting name="lcuLogicOutput_InvertOutput" value="false"/>
+                                       <setting name="lcuLogicOutput_LutDmaEnable" value="false"/>
+                                       <setting name="lcuLogicOutput_LutIntEnable" value="false"/>
+                                       <setting name="lcuLogicOutput_UsingForceSignal" value="false"/>
+                                       <struct name="lcuLogicOutput_ForceSignalConfiguration">
+                                          <setting name="Name" value="lcuLogicOutput_ForceSignalConfiguration"/>
+                                          <setting name="lcuLogicOutput_ForceClearMode" value="LCU_IP_CLEAR_FORCE_SIGNAL_IMMEDIATE"/>
+                                          <setting name="lcuLogicOutput_ForceSyncSelect" value="LCU_IP_SYNC_SEL_INPUT0"/>
+                                          <setting name="lcuLogicOutput_ForceDmaEnable" value="false"/>
+                                          <setting name="lcuLogicOutput_ForceIntEnable" value="false"/>
+                                          <array name="lcuLogicOutput_ForceSignalSelect">
+                                             <struct name="0">
+                                                <setting name="Name" value="lcuLogicOutput_ForceSignalSelect_0"/>
+                                                <setting name="lcuLogicOutput_ForceSignal" value="LCU_IP_FORCE_SEL_INPUT0"/>
+                                                <setting name="lcuLogicOutput_ForceSignalAffect" value="false"/>
+                                             </struct>
+                                          </array>
+                                       </struct>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="CommonPublishedInformation">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Pwm" uuid="fcb2c7f0-6f1d-474d-9cc0-a66a31039671" type="Pwm" type_id="Pwm" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Pwm">
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="true"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="PwmGeneral">
+                           <setting name="Name" value="PwmGeneral"/>
+                           <setting name="PwmMultipartitionEnabled" value="false"/>
+                           <setting name="PwmDevErrorDetect" value="true"/>
+                           <setting name="PwmDutycycleUpdatedEndperiod" value="false"/>
+                           <setting name="PwmPeriodUpdatedEndperiod" value="false"/>
+                           <setting name="PwmNotificationSupported" value="false"/>
+                           <setting name="PwmFaultNotificationSupported" value="false"/>
+                           <setting name="PwmDmaRequestSupported" value="false"/>
+                           <setting name="PwmEnableUserModeSupport" value="false"/>
+                           <array name="PwmLowPowerStatesSupport"/>
+                           <array name="PwmPowerStateAsynchTransitionMode"/>
+                           <setting name="PwmEnableDualClockMode" value="false"/>
+                           <setting name="PwmMultiChannelSync" value="false"/>
+                           <setting name="PwmIndex" value="0"/>
+                           <array name="PwmEcucPartitionRef"/>
+                           <array name="PwmKernelEcucPartitionRef"/>
+                           <array name="PwmPowerStateConfig"/>
+                        </struct>
+                        <struct name="PwmChannelConfigSet">
+                           <array name="PwmChannel">
+                              <struct name="0">
+                                 <setting name="Name" value="PWM_LED_RED"/>
+                                 <setting name="PwmChannelId" value="0"/>
+                                 <setting name="PwmHwChannel" value="/Pwm/Pwm/PwmChannelConfigSet/PwmEmios_0/PWM_LED_RED"/>
+                                 <array name="PwmChannelClass">
+                                    <setting name="0" value="PWM_FIXED_PERIOD"/>
+                                 </array>
+                                 <setting name="PwmPeriodInTicks" value="true"/>
+                                 <setting name="PwmPeriodDefault" value="10000"/>
+                                 <setting name="PwmDutycycleDefault" value="0"/>
+                                 <setting name="PwmPolarity" value="PWM_HIGH"/>
+                                 <setting name="PwmIdleState" value="PWM_LOW"/>
+                                 <array name="PwmNotification">
+                                    <setting name="0" value="NULL_PTR"/>
+                                 </array>
+                                 <setting name="PwmMcuClockReferencePoint" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <array name="PwmChannelEcucPartitionRef"/>
+                              </struct>
+                              <struct name="1">
+                                 <setting name="Name" value="PWM_LED_GREEN"/>
+                                 <setting name="PwmChannelId" value="1"/>
+                                 <setting name="PwmHwChannel" value="/Pwm/Pwm/PwmChannelConfigSet/PwmEmios_0/PWM_LED_GREEN"/>
+                                 <array name="PwmChannelClass"/>
+                                 <setting name="PwmPeriodInTicks" value="true"/>
+                                 <setting name="PwmPeriodDefault" value="10000"/>
+                                 <setting name="PwmDutycycleDefault" value="0"/>
+                                 <setting name="PwmPolarity" value="PWM_HIGH"/>
+                                 <setting name="PwmIdleState" value="PWM_LOW"/>
+                                 <array name="PwmNotification"/>
+                                 <setting name="PwmMcuClockReferencePoint" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <array name="PwmChannelEcucPartitionRef"/>
+                              </struct>
+                              <struct name="2">
+                                 <setting name="Name" value="PWM_LED_BLUE"/>
+                                 <setting name="PwmChannelId" value="2"/>
+                                 <setting name="PwmHwChannel" value="/Pwm/Pwm/PwmChannelConfigSet/PwmEmios_0/PWM_LED_BLUE"/>
+                                 <array name="PwmChannelClass"/>
+                                 <setting name="PwmPeriodInTicks" value="true"/>
+                                 <setting name="PwmPeriodDefault" value="10000"/>
+                                 <setting name="PwmDutycycleDefault" value="0"/>
+                                 <setting name="PwmPolarity" value="PWM_HIGH"/>
+                                 <setting name="PwmIdleState" value="PWM_LOW"/>
+                                 <array name="PwmNotification"/>
+                                 <setting name="PwmMcuClockReferencePoint" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                 <array name="PwmChannelEcucPartitionRef"/>
+                              </struct>
+                           </array>
+                           <array name="PwmEmios">
+                              <struct name="0">
+                                 <setting name="Name" value="PwmEmios_0"/>
+                                 <setting name="PwmHwInstance" value="Emios_1"/>
+                                 <array name="PwmEmiosChannels">
+                                    <struct name="0">
+                                       <setting name="Name" value="PWM_LED_RED"/>
+                                       <setting name="EmiosChId" value="CH_12"/>
+                                       <setting name="EmiosChMode" value="EMIOS_PWM_IP_MODE_OPWMB"/>
+                                       <setting name="EmiosChFlagGeneration" value="Trailing_Edge"/>
+                                       <setting name="EmiosChCounterBus" value="EMIOS_PWM_IP_BUS_A"/>
+                                       <array name="PwmEmiosBusRef">
+                                          <setting name="0" value="/Mcl/Mcl/MclConfig/EmiosCommon_1/EMIOS_1_MasteBus0"/>
+                                       </array>
+                                       <setting name="EmiosChFreeze" value="false"/>
+                                       <setting name="EmiosChOutputDisable" value="EMIOS_PWM_IP_OUTPUT_DISABLE_NONE"/>
+                                       <setting name="EmiosChPrescaler" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerAlternate" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerSource" value="EMIOS_PWM_IP_PS_SRC_MODULE_CLOCK"/>
+                                       <setting name="EmiosChInterrupt" value="EMIOS_PWM_IP_NOTIFICATION_DISABLED"/>
+                                       <setting name="EmiosChPhaseShift" value="0"/>
+                                       <setting name="EmiosChTrigger" value="0"/>
+                                       <setting name="EmiosChDeadtime" value="0"/>
+                                    </struct>
+                                    <struct name="1">
+                                       <setting name="Name" value="PWM_LED_GREEN"/>
+                                       <setting name="EmiosChId" value="CH_13"/>
+                                       <setting name="EmiosChMode" value="EMIOS_PWM_IP_MODE_OPWMB"/>
+                                       <setting name="EmiosChFlagGeneration" value="Trailing_Edge"/>
+                                       <setting name="EmiosChCounterBus" value="EMIOS_PWM_IP_BUS_A"/>
+                                       <array name="PwmEmiosBusRef">
+                                          <setting name="0" value="/Mcl/Mcl/MclConfig/EmiosCommon_1/EMIOS_1_MasteBus0"/>
+                                       </array>
+                                       <setting name="EmiosChFreeze" value="false"/>
+                                       <setting name="EmiosChOutputDisable" value="EMIOS_PWM_IP_OUTPUT_DISABLE_NONE"/>
+                                       <setting name="EmiosChPrescaler" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerAlternate" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerSource" value="EMIOS_PWM_IP_PS_SRC_MODULE_CLOCK"/>
+                                       <setting name="EmiosChInterrupt" value="EMIOS_PWM_IP_NOTIFICATION_DISABLED"/>
+                                       <setting name="EmiosChPhaseShift" value="0"/>
+                                       <setting name="EmiosChTrigger" value="0"/>
+                                       <setting name="EmiosChDeadtime" value="0"/>
+                                    </struct>
+                                    <struct name="2">
+                                       <setting name="Name" value="PWM_LED_BLUE"/>
+                                       <setting name="EmiosChId" value="CH_14"/>
+                                       <setting name="EmiosChMode" value="EMIOS_PWM_IP_MODE_OPWMB"/>
+                                       <setting name="EmiosChFlagGeneration" value="Trailing_Edge"/>
+                                       <setting name="EmiosChCounterBus" value="EMIOS_PWM_IP_BUS_A"/>
+                                       <array name="PwmEmiosBusRef">
+                                          <setting name="0" value="/Mcl/Mcl/MclConfig/EmiosCommon_1/EMIOS_1_MasteBus0"/>
+                                       </array>
+                                       <setting name="EmiosChFreeze" value="false"/>
+                                       <setting name="EmiosChOutputDisable" value="EMIOS_PWM_IP_OUTPUT_DISABLE_NONE"/>
+                                       <setting name="EmiosChPrescaler" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerAlternate" value="EMIOS_PWM_IP_CLOCK_DIV_2"/>
+                                       <setting name="EmiosChPrescalerSource" value="EMIOS_PWM_IP_PS_SRC_MODULE_CLOCK"/>
+                                       <setting name="EmiosChInterrupt" value="EMIOS_PWM_IP_NOTIFICATION_DISABLED"/>
+                                       <setting name="EmiosChPhaseShift" value="0"/>
+                                       <setting name="EmiosChTrigger" value="0"/>
+                                       <setting name="EmiosChDeadtime" value="0"/>
+                                    </struct>
+                                 </array>
+                              </struct>
+                           </array>
+                           <array name="PwmFlexio"/>
+                           <array name="FlexPwm"/>
+                           <array name="PwmEtpu"/>
+                           <setting name="Name" value="PwmChannelConfigSet"/>
+                        </struct>
+                        <struct name="PwmConfigurationOfOptApiServices">
+                           <setting name="Name" value="PwmConfigurationOfOptApiServices"/>
+                           <setting name="PwmDeInitApi" value="true"/>
+                           <setting name="PwmGetOutputState" value="false"/>
+                           <setting name="PwmSetDutyCycle" value="true"/>
+                           <setting name="PwmSetOutputToIdle" value="false"/>
+                           <setting name="PwmSetPeriodAndDuty" value="false"/>
+                           <setting name="PwmVersionInfoApi" value="false"/>
+                           <setting name="PwmGetChannelStateApi" value="false"/>
+                           <setting name="PwmSetDutyCycle_NoUpdate" value="false"/>
+                           <setting name="PwmSetPeriodAndDuty_NoUpdate" value="false"/>
+                           <setting name="PwmSetDutyPhaseShift" value="false"/>
+                           <setting name="PwmSetChannelDeadTime" value="false"/>
+                           <setting name="PwmEmiosFastUpdateApi" value="false"/>
+                           <setting name="PwmEnableMaskOutputs" value="false"/>
+                           <setting name="PwmSetCounterBusApi" value="false"/>
+                           <setting name="PwmSetChannelOutputApi" value="false"/>
+                           <setting name="PwmSetTriggerDelayApi" value="false"/>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="ModuleId" value="121"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                           <array name="VendorApiInfix">
+                              <setting name="0" value=""/>
+                           </array>
+                           <setting name="VendorId" value="43"/>
+                        </struct>
+                        <setting name="Name" value="Pwm"/>
+                     </config_set>
+                  </instance>
+                  <instance name="I2c" uuid="b4643e8f-6649-4293-b525-c7c1a1b09ae5" type="I2c" type_id="I2c" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="I2c">
+                        <setting name="Name" value="I2c"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-POST-BUILD"/>
+                        </struct>
+                        <struct name="GeneralConfiguration">
+                           <setting name="Name" value="GeneralConfiguration"/>
+                           <setting name="I2cEnableUserModeSupport" value="false"/>
+                           <setting name="I2cDevErrorDetect" value="false"/>
+                           <setting name="I2cDmaUsed" value="false"/>
+                           <setting name="I2cTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="I2cFlexIOUsed" value="false"/>
+                           <setting name="I2cDisableDemReportErrorStatus" value="false"/>
+                           <setting name="I2cVersionInfoApi" value="false"/>
+                           <setting name="I2cMultipartitionSupport" value="false"/>
+                           <setting name="I2cTimeoutDuration" value="50000"/>
+                           <array name="I2cErrorCallback"/>
+                           <setting name="I2cDmaOptimize" value="false"/>
+                           <array name="I2cCallback"/>
+                        </struct>
+                        <struct name="I2cGlobalConfig">
+                           <setting name="Name" value="I2cGlobalConfig"/>
+                           <array name="I2cDemEventParameterRefs"/>
+                           <array name="I2cEcucPartitionRef"/>
+                           <array name="I2cChannel">
+                              <struct name="0">
+                                 <setting name="Name" value="I2cChannel_0"/>
+                                 <setting name="I2cChannelId" value="0"/>
+                                 <setting name="I2cHwChannel" value="LPI2C_1"/>
+                                 <setting name="I2cMasterSlaveConfiguration" value="MASTER_MODE"/>
+                                 <setting name="I2cOperatingMode" value="LPI2C_FAST_MODE"/>
+                                 <array name="I2cChannelEcucPartitionRef"/>
+                                 <struct name="I2cMasterConfiguration">
+                                    <setting name="Name" value="I2c_Lpi2cMasterChannel0"/>
+                                    <setting name="I2cClockRef" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                    <setting name="I2cSlaveAddress" value="0"/>
+                                    <setting name="I2cSlaveIs10BitAddress" value="false"/>
+                                    <setting name="I2cAsyncMethod" value="LPI2C_USING_INTERRUPTS"/>
+                                    <setting name="I2cDebugEnable" value="false"/>
+                                    <array name="I2cDmaTxChannelRef"/>
+                                    <array name="I2cDmaRxChannelRef"/>
+                                    <setting name="I2cPrescaler" value="LPI2C_MASTER_PRESC_DIV_8"/>
+                                    <setting name="I2cMasterFilterEnable" value="false"/>
+                                    <setting name="I2cGlitchFilterSDA" value="0"/>
+                                    <setting name="I2cGlitchFilterSCL" value="0"/>
+                                    <setting name="I2cPinLowTimeout" value="0"/>
+                                    <setting name="I2cBusIdleTimeout" value="0"/>
+                                    <setting name="I2cDataValidDelay" value="10"/>
+                                    <setting name="I2cSetupHoldDelay" value="20"/>
+                                    <setting name="I2cClockHighPeriod" value="24"/>
+                                    <setting name="I2cClockLowPeriod" value="30"/>
+                                    <struct name="I2cHighSpeedModeConfiguration">
+                                       <setting name="Name" value="I2c_Lpi2cMasterHighSpeedMode0"/>
+                                       <setting name="I2cMasterCode" value="0"/>
+                                       <setting name="I2cDataValidDelay" value="1"/>
+                                       <setting name="I2cSetupHoldDelay" value="2"/>
+                                       <setting name="I2cClockHighPeriod" value="1"/>
+                                       <setting name="I2cClockLowPeriod" value="3"/>
+                                    </struct>
+                                 </struct>
+                                 <struct name="I2cSlaveConfiguration">
+                                    <setting name="Name" value="I2c_Lpi2cSlaveChannel0"/>
+                                    <setting name="I2cSlaveAddress" value="0x32"/>
+                                    <setting name="I2cSlaveIs10BitAddress" value="false"/>
+                                    <setting name="Lpi2cSlaveListening" value="false"/>
+                                    <setting name="I2cAsyncMethod" value="LPI2C_USING_INTERRUPTS"/>
+                                    <array name="I2cSlaveDmaTxChannelRef"/>
+                                    <array name="I2cSlaveDmaRxChannelRef"/>
+                                    <setting name="I2cSlaveFilterEnable" value="false"/>
+                                    <setting name="I2cGlitchFilterSDA" value="0"/>
+                                    <setting name="I2cGlitchFilterSCL" value="0"/>
+                                    <setting name="I2cClockStretching" value="0"/>
+                                 </struct>
+                                 <struct name="I2cFlexIOConfiguration">
+                                    <setting name="FlexIO_clock" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                                    <setting name="I2cDmaTxChannelRef" value="/Mcl/Mcl/MclConfig/dmaLogicChannel_Type_0"/>
+                                    <setting name="I2cDmaRxChannelRef" value="/Mcl/Mcl/MclConfig/dmaLogicChannel_Type_0"/>
+                                    <setting name="SclFlexioRef" value="/Mcl/Mcl/MclConfig/FlexioCommon_0/FlexioMclLogicChannels_0"/>
+                                    <setting name="SdaFlexioRef" value="/Mcl/Mcl/MclConfig/FlexioCommon_0/FlexioMclLogicChannels_0"/>
+                                    <setting name="Name" value="I2c_FlexIOChannel0"/>
+                                    <setting name="flexio_i2c_master_cfg_slaveAddress" value="0"/>
+                                    <setting name="I2cAsyncMethod" value="FLEXIO_I2C_USING_INTERRUPTS"/>
+                                    <setting name="I2cFlexIOCompareValue" value="0"/>
+                                    <setting name="I2cFlexIOChannelPrescaler" value="DIV_1"/>
+                                 </struct>
+                              </struct>
+                           </array>
+                        </struct>
+                        <struct name="CommonPublishedInformation" quick_selection="Default">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ModuleId" value="255"/>
+                           <setting name="VendorId" value="43"/>
+                           <setting name="VendorApiInfix" value=""/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Dem" uuid="6d98192a-7935-42a7-9df8-7ffb34a2868f" type="Dem" type_id="Dem" mode="general" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Dem" quick_selection="Default">
+                        <setting name="Name" value="Dem"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-PRE-COMPILE"/>
+                        </struct>
+                        <struct name="DemConfigSet" quick_selection="Default">
+                           <setting name="Name" value="DemConfigSet"/>
+                           <array name="DemEventParameter">
+                              <struct name="0">
+                                 <setting name="Name" value="DemEventParameter_0"/>
+                                 <setting name="DemEventAvailable" value="false"/>
+                                 <setting name="DemEventFailureCycleCounterThreshold" value="0"/>
+                                 <setting name="DemEventId" value="1"/>
+                                 <setting name="DemEventKind" value="DEM_EVENT_KIND_BSW"/>
+                              </struct>
+                           </array>
+                        </struct>
                      </config_set>
                   </instance>
                </instances>

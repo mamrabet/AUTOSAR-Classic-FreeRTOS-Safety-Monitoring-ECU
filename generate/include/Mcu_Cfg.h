@@ -564,9 +564,9 @@ extern "C"{
 *                   These IDs will be transmitted as input parameters for Mcu_SetMode() API.
 */
 
-#define McuModeSettingConf_0      ((Mcu_ModeType)0U)
+#define McuModeSettingConf      ((Mcu_ModeType)0U)
 
-#define McuConf_McuModeSettingConf_McuModeSettingConf_0      ((Mcu_ModeType)0U)
+#define McuConf_McuModeSettingConf_McuModeSettingConf      ((Mcu_ModeType)0U)
 
 
 /**
