@@ -3,6 +3,7 @@
 #include "AppDem.h"
 #include "AppCom.h"
 #include "WdgM.h"
+#include "PerfBench.h"
 #include "Rte.h"
 #include "FreeRTOS.h"
 #include "semphr.h"
@@ -60,6 +61,7 @@ void UartCli_RxCallback(uint8 Channel, Uart_EventType Event)
     if (Event == UART_EVENT_RX_FULL)
     {
         uint8_t rx = s_rxByte;
+        PerfBench_IsrTimestampFromISR();
         if (s_rxQueue != NULL)
         {
             (void)xQueueSendFromISR(s_rxQueue, &rx, &xHigherPriorityTaskWoken);
@@ -137,6 +139,8 @@ static void UartCli_ExecuteCommand(const char *cmd)
         UartCli_Print("  CLEAR_DTC           - Clear stored DTCs & SAFE_STATE\r\n");
         UartCli_Print("  CAN_TEST            - FlexCAN_0 internal loopback test\r\n");
         UartCli_Print("  HANG_TEST           - Lock Task_10ms -> SWT_0 hardware reset\r\n");
+        UartCli_Print("  BENCH_REPORT        - Cortex-M7 DWT timing & RTOS memory report\r\n");
+        UartCli_Print("  BENCH_RESET         - Reset benchmark min/max/avg counters\r\n");
     }
     else if (strcmp(cmd, "READ_LIVE") == 0)
     {
@@ -175,6 +179,115 @@ static void UartCli_ExecuteCommand(const char *cmd)
     {
         UartCli_Print("WARNING: Locking Task_10ms -> SWT_0 hardware reset in ~2.0 s...\r\n");
         WdgM_TriggerHangTest();
+    }
+    else if (strcmp(cmd, "BENCH_RESET") == 0)
+    {
+        PerfBench_ResetStats();
+        UartCli_Print("OK: Benchmark counters reset\r\n");
+    }
+    else if (strcmp(cmd, "BENCH_REPORT") == 0)
+    {
+        static const char * const k_taskNames[PERF_TASK_COUNT] =
+        {
+            "Task_10ms", "Task_50ms", "Task_100ms", "Task_Cli"
+        };
+        static const uint32_t k_periodUs[3] = { 10000UL, 50000UL, 100000UL };
+        PerfBench_TaskStatsType    tStats;
+        PerfBench_LatencyStatsType jStats;
+        PerfBench_LatencyStatsType iStats;
+        uint32_t totalCpuCentPct = 0U;
+        uint8_t  i;
+
+        UartCli_Print("--- Cortex-M7 DWT Benchmark (160 MHz / 6.25 ns res) ---\r\n");
+        UartCli_Print("Task       | Runs   | Min(us) | Avg(us) | WCET(us)| CPU%\r\n");
+
+        for (i = 0U; i < 3U; i++)
+        {
+            uint32_t min01 = 0U;
+            uint32_t avg01 = 0U;
+            uint32_t max01 = 0U;
+            uint32_t cpuCentPct = 0U;
+
+            PerfBench_GetTaskStats((PerfBench_TaskIdType)i, &tStats);
+            if (tStats.runCount > 0U)
+            {
+                uint32_t avgCycles = (uint32_t)(tStats.totalCycles / (uint64_t)tStats.runCount);
+                min01      = PerfBench_CyclesToTenthsUs(tStats.minCycles);
+                avg01      = PerfBench_CyclesToTenthsUs(avgCycles);
+                max01      = PerfBench_CyclesToTenthsUs(tStats.maxCycles);
+                /* cpuCentPct in 0.01% units = (avg01 * 1000) / periodUs */
+                cpuCentPct = (uint32_t)(((uint64_t)avg01 * 1000ULL) / (uint64_t)k_periodUs[i]);
+                totalCpuCentPct += cpuCentPct;
+            }
+
+            (void)snprintf(out, sizeof(out),
+                           "%-10s | %-6lu | %4lu.%1lu  | %4lu.%1lu  | %4lu.%1lu  | %2lu.%02lu%%\r\n",
+                           k_taskNames[i],
+                           (unsigned long)tStats.runCount,
+                           (unsigned long)(min01 / 10U), (unsigned long)(min01 % 10U),
+                           (unsigned long)(avg01 / 10U), (unsigned long)(avg01 % 10U),
+                           (unsigned long)(max01 / 10U), (unsigned long)(max01 % 10U),
+                           (unsigned long)(cpuCentPct / 100U), (unsigned long)(cpuCentPct % 100U));
+            UartCli_Print(out);
+        }
+
+        (void)snprintf(out, sizeof(out),
+                       "Total Periodic CPU Load: %lu.%02lu%%\r\n",
+                       (unsigned long)(totalCpuCentPct / 100U),
+                       (unsigned long)(totalCpuCentPct % 100U));
+        UartCli_Print(out);
+
+        PerfBench_GetJitter10msStats(&jStats);
+        if (jStats.samples > 0U)
+        {
+            uint32_t jMin = PerfBench_CyclesToTenthsUs(jStats.minCycles);
+            uint32_t jAvg = PerfBench_CyclesToTenthsUs((uint32_t)(jStats.totalCycles / (uint64_t)jStats.samples));
+            uint32_t jMax = PerfBench_CyclesToTenthsUs(jStats.maxCycles);
+            (void)snprintf(out, sizeof(out),
+                           "Task_10ms Jitter (%lu samples): min=%lu.%lu us | avg=%lu.%lu us | max=%lu.%lu us\r\n",
+                           (unsigned long)jStats.samples,
+                           (unsigned long)(jMin / 10U), (unsigned long)(jMin % 10U),
+                           (unsigned long)(jAvg / 10U), (unsigned long)(jAvg % 10U),
+                           (unsigned long)(jMax / 10U), (unsigned long)(jMax % 10U));
+            UartCli_Print(out);
+        }
+
+        PerfBench_GetIsrLatencyStats(&iStats);
+        if (iStats.samples > 0U)
+        {
+            uint32_t iMin = PerfBench_CyclesToTenthsUs(iStats.minCycles);
+            uint32_t iAvg = PerfBench_CyclesToTenthsUs((uint32_t)(iStats.totalCycles / (uint64_t)iStats.samples));
+            uint32_t iMax = PerfBench_CyclesToTenthsUs(iStats.maxCycles);
+            (void)snprintf(out, sizeof(out),
+                           "ISR->Task Latency (%lu samples): min=%lu.%lu us | avg=%lu.%lu us | max=%lu.%lu us\r\n",
+                           (unsigned long)iStats.samples,
+                           (unsigned long)(iMin / 10U), (unsigned long)(iMin % 10U),
+                           (unsigned long)(iAvg / 10U), (unsigned long)(iAvg % 10U),
+                           (unsigned long)(iMax / 10U), (unsigned long)(iMax % 10U));
+            UartCli_Print(out);
+        }
+
+        UartCli_Print("Stack High-Water Marks (Free / Total bytes):\r\n");
+        for (i = 0U; i < (uint8_t)PERF_TASK_COUNT; i++)
+        {
+            uint32_t freeB  = PerfBench_GetStackFreeBytes((PerfBench_TaskIdType)i);
+            uint32_t totalB = PerfBench_GetStackTotalBytes((PerfBench_TaskIdType)i);
+            uint32_t usedB  = (totalB >= freeB) ? (totalB - freeB) : 0U;
+            (void)snprintf(out, sizeof(out),
+                           "  %-10s : used=%4lu B | free=%4lu B / %4lu B\r\n",
+                           k_taskNames[i],
+                           (unsigned long)usedB,
+                           (unsigned long)freeB,
+                           (unsigned long)totalB);
+            UartCli_Print(out);
+        }
+
+        (void)snprintf(out, sizeof(out),
+                       "FreeRTOS Heap: free=%lu B | minEverFree=%lu B | total=%lu B\r\n",
+                       (unsigned long)xPortGetFreeHeapSize(),
+                       (unsigned long)xPortGetMinimumEverFreeHeapSize(),
+                       (unsigned long)configTOTAL_HEAP_SIZE);
+        UartCli_Print(out);
     }
     else if (strcmp(cmd, "READ_DTC") == 0)
     {
@@ -254,6 +367,7 @@ void UartCli_Poll(void)
     /* Block efficiently until a byte arrives from LPUART6_IRQn (0% CPU while idle) */
     while ((s_rxQueue != NULL) && (xQueueReceive(s_rxQueue, &ch, pdMS_TO_TICKS(50U)) == pdTRUE))
     {
+        PerfBench_IsrLatencyEnd();
         if ((ch == (uint8_t)'\r') || (ch == (uint8_t)'\n'))
         {
             if (s_lineLen > 0U)

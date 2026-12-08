@@ -54,6 +54,7 @@ extern "C" {
 #include "AppDem.h"
 #include "AppCom.h"
 #include "WdgM.h"
+#include "PerfBench.h"
 
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
@@ -142,6 +143,7 @@ int main(void)
     AppDem_Init();
     AppCom_Init();
     Rte_Init();
+    PerfBench_Init();
     WdgM_Init();
     Os_Tasks_InitAndStart();
 
