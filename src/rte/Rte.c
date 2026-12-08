@@ -20,6 +20,7 @@ static int16_t           s_tempDeciC     = 250;
 static bool              s_thermalWarn   = false;
 static bool              s_impactDetect  = false;
 static bool              s_faultClearReq = false;
+static bool              s_sensorFault   = false;
 
 void Rte_Init(void)
 {
@@ -166,6 +167,26 @@ bool Rte_Read_FaultClearReq(void)
     return val;
 }
 
+void Rte_Write_SensorFault(bool isFault)
+{
+    if (xSemaphoreTake(s_rteMutex, portMAX_DELAY) == pdTRUE)
+    {
+        s_sensorFault = isFault;
+        xSemaphoreGive(s_rteMutex);
+    }
+}
+
+bool Rte_Read_SensorFault(void)
+{
+    bool val = false;
+    if (xSemaphoreTake(s_rteMutex, portMAX_DELAY) == pdTRUE)
+    {
+        val = s_sensorFault;
+        xSemaphoreGive(s_rteMutex);
+    }
+    return val;
+}
+
 void Rte_Call_Dem_ReportEvent(AppDem_EventIdType eventId, bool failed)
 {
     AppDem_ReportEvent(eventId, failed);
@@ -204,4 +225,9 @@ bool Rte_Call_IoHwAb_ReadAccelMg(int16_t *axMg, int16_t *ayMg, int16_t *azMg)
 void Rte_Call_IoHwAb_TriggerSimulatedImpact(void)
 {
     IoHwAb_TriggerSimulatedImpact();
+}
+
+void Rte_Call_IoHwAb_TriggerSimulatedSensorFault(void)
+{
+    IoHwAb_TriggerSimulatedSensorFault();
 }

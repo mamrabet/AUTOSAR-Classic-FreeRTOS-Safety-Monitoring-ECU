@@ -23,7 +23,7 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 | RTE (src/rte/)               | Mutex-safe Rte_* API   |
 +-------------------------------------------------------+
 | BSW Services (src/bsw/services/)                      |
-|   UartCli (CLI) | AppDem (DTC NVM) | AppCom (CAN)     |
+|   UartCli | AppDem (NVM) | AppCom (CAN) | WdgM (SWT0) |
 +-------------------------------------------------------+
 | ECU Abstraction (src/bsw/ecual/)                      |
 |   IoHwAb (P3T1750, FXLS8964, I/O) | CanIf (Callbacks) |
@@ -32,13 +32,13 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 +-------------------------------------------------------+
 | MCAL (NXP RTD Drivers)       | Mcu, Port, Dio, Gpt,   |
 |   Platform, Mcl, Pwm, Adc, I2c, Uart, Mem_43_INFLS,   |
-|   Can_43_FLEXCAN                                      |
+|   Can_43_FLEXCAN, Wdg_43_Instance0 (SWT_0)            |
 +-------------------------------------------------------+
 | Hardware (S32K344 Silicon)   | Cortex-M7 Lockstep     |
 +-------------------------------------------------------+
 ```
 
-## Implemented Features (M0–M4)
+## Implemented Features (M0–M5)
 
 - **Real-Time Multitasking (`FreeRTOS`):** Preemptive `10 ms` (Prio 3), `50 ms` (Prio 2), `100 ms` (Prio 1), and event-driven `Task_Cli` (Prio 1) tasks using `vTaskDelayUntil`, mutex-protected `RTE` signals, and stack-overflow / malloc-failed safety hooks.
 - **Sensors & Actuators (`MCAL` + `ECUAL`):**
@@ -50,9 +50,13 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
   - `WARNING` (Yellow breathing) on high temperature (`>= 34.0 °C`) or high load (`>= 80%`) with hysteresis recovery.
   - `SAFE_STATE` (Fast Red flashing) latched on impact (`>= 2.5g`), cleared via **SW3** or `CLEAR_DTC`.
 - **Diagnostics & Networking (`BSW Services` + `MCAL`):**
-  - **Diagnostic CLI (`LPUART_6` @ `115200 8N1`):** Interrupt-driven RX (`LPUART6_IRQn` → FreeRTOS Queue) supporting `HELP`, `READ_LIVE`, `INJECT_FAULT`, `READ_DTC`, `CLEAR_DTC`, and `CAN_TEST`.
+  - **Diagnostic CLI (`LPUART_6` @ `115200 8N1`):** Interrupt-driven RX (`LPUART6_IRQn` → FreeRTOS Queue) supporting `HELP`, `READ_LIVE`, `INJECT_FAULT`, `INJECT_SENSOR_FAULT`, `READ_DTC`, `CLEAR_DTC`, `CAN_TEST`, and `HANG_TEST`.
   - **Persistent DTC Memory (`AppDem` + `Mem_43_INFLS`):** Stores ISO-14229-style DTC status bytes and occurrence counters in internal Data Flash (`0x10000000`) with magic + XOR checksum validation across power cycles.
   - **FlexCAN Internal Loopback (`AppCom` + `CanIf` + `Can_43_FLEXCAN`):** Packs live ECU mode, temperature, load, flags, rolling counter, and XOR checksum into 8-byte Standard CAN frame `0x120` and verifies hardware TX/RX loopback via `CAN_TEST`.
+- **Functional Safety (`WdgM` + `Wdg_43_Instance0` / `SWT_0`):**
+  - **Hardware Watchdog (`SWT_0` @ 32 kHz `SIRC_CLK`, 2.0 s timeout):** Independent of the 160 MHz PLL; automatically hard-resets the S32K344 on firmware deadlock (verified via `HANG_TEST`).
+  - **Alive Supervision (`WdgM`):** Monitors checkpoints from `Task_10ms`, `Task_50ms`, and `Task_100ms` every 100 ms and services `SWT_0` only when all supervised tasks are healthy.
+  - **Sensor Plausibility (`Swc_ThermalMonitor`):** Rejects I²C errors or out-of-range temperatures (`< -40.0 °C` or `> +125.0 °C`), logging `DEM_EVENT_SENSOR_FAULT` (`0x0301`) to Data Flash and latching `SAFE_STATE`.
 
 ## Milestones
 
@@ -61,5 +65,5 @@ An **Automotive Safety, Thermal & Impact Monitoring ECU** built on the **NXP FRD
 - [x] **M2:** FreeRTOS + AUTOSAR Layers (`v0.2-freertos-rte`)
 - [x] **M3:** Sensors & ECU Logic (`v0.3-sensors`)
 - [x] **M4:** Diagnostics & Networking (`v0.4-diagnostics`)
-- [ ] **M5:** Functional Safety (`v0.5-safety`)
+- [x] **M5:** Functional Safety (`v0.5-safety`)
 - [ ] **M6:** Performance Benchmarking (`v1.0-benchmark`)

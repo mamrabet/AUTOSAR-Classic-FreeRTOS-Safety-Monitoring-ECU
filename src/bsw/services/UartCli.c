@@ -2,6 +2,7 @@
 #include "CDD_Uart.h"
 #include "AppDem.h"
 #include "AppCom.h"
+#include "WdgM.h"
 #include "Rte.h"
 #include "FreeRTOS.h"
 #include "semphr.h"
@@ -116,7 +117,9 @@ void UartCli_Init(void)
     UartCli_Print("\r\n=================================================\r\n");
     UartCli_Print("  FRDM-A-S32K344 AUTOSAR + FreeRTOS Safety ECU\r\n");
     UartCli_Print("  Diagnostic CLI (115200 8N1) - Type HELP\r\n");
-    UartCli_Print("=================================================\r\n> ");
+    UartCli_Print("  Boot Reset Reason: ");
+    UartCli_Print(WdgM_GetResetReasonString());
+    UartCli_Print("\r\n=================================================\r\n> ");
 }
 
 static void UartCli_ExecuteCommand(const char *cmd)
@@ -126,12 +129,14 @@ static void UartCli_ExecuteCommand(const char *cmd)
     if (strcmp(cmd, "HELP") == 0)
     {
         UartCli_Print("Commands:\r\n");
-        UartCli_Print("  HELP          - Show this list\r\n");
-        UartCli_Print("  READ_LIVE     - Show live sensors & ECU mode\r\n");
-        UartCli_Print("  INJECT_FAULT  - Inject 3.5g impact -> SAFE_STATE\r\n");
-        UartCli_Print("  READ_DTC      - Read stored DTCs from Data Flash\r\n");
-        UartCli_Print("  CLEAR_DTC     - Clear stored DTCs & SAFE_STATE\r\n");
-        UartCli_Print("  CAN_TEST      - FlexCAN_0 internal loopback test\r\n");
+        UartCli_Print("  HELP                - Show this list\r\n");
+        UartCli_Print("  READ_LIVE           - Show live sensors, mode & WDG kicks\r\n");
+        UartCli_Print("  INJECT_FAULT        - Inject 3.5g impact -> SAFE_STATE\r\n");
+        UartCli_Print("  INJECT_SENSOR_FAULT - Inject +150 C fault -> DEM 0xC201 + SAFE_STATE\r\n");
+        UartCli_Print("  READ_DTC            - Read stored DTCs from Data Flash\r\n");
+        UartCli_Print("  CLEAR_DTC           - Clear stored DTCs & SAFE_STATE\r\n");
+        UartCli_Print("  CAN_TEST            - FlexCAN_0 internal loopback test\r\n");
+        UartCli_Print("  HANG_TEST           - Lock Task_10ms -> SWT_0 hardware reset\r\n");
     }
     else if (strcmp(cmd, "READ_LIVE") == 0)
     {
@@ -140,6 +145,7 @@ static void UartCli_ExecuteCommand(const char *cmd)
         Ecu_ModeType mode      = Rte_Read_SystemMode();
         bool         tWarn     = Rte_Read_ThermalWarning();
         bool         impact    = Rte_Read_ImpactDetected();
+        bool         sFault    = Rte_Read_SensorFault();
         int16_t      tWhole    = (int16_t)(tempDeciC / 10);
         int16_t      tFrac     = (int16_t)(tempDeciC % 10);
 
@@ -149,15 +155,26 @@ static void UartCli_ExecuteCommand(const char *cmd)
         }
 
         (void)snprintf(out, sizeof(out),
-                       "MODE=%s | TEMP=%d.%d C | LOAD=%u%% | T_WARN=%u | IMPACT=%u\r\n",
+                       "MODE=%s | TEMP=%d.%d C | LOAD=%u%% | T_WARN=%u | IMPACT=%u | S_FAULT=%u | WDG_KICKS=%lu\r\n",
                        ModeToString(mode), (int)tWhole, (int)tFrac,
-                       (unsigned int)loadPct, tWarn ? 1U : 0U, impact ? 1U : 0U);
+                       (unsigned int)loadPct, tWarn ? 1U : 0U, impact ? 1U : 0U,
+                       sFault ? 1U : 0U, (unsigned long)WdgM_GetKickCount());
         UartCli_Print(out);
     }
     else if (strcmp(cmd, "INJECT_FAULT") == 0)
     {
         Rte_Call_IoHwAb_TriggerSimulatedImpact();
         UartCli_Print("OK: Simulated 3.5g impact injected (press SW3 to clear SAFE_STATE)\r\n");
+    }
+    else if (strcmp(cmd, "INJECT_SENSOR_FAULT") == 0)
+    {
+        Rte_Call_IoHwAb_TriggerSimulatedSensorFault();
+        UartCli_Print("OK: Out-of-range temp (+150.0 C) injected -> DEM 0xC201 + SAFE_STATE\r\n");
+    }
+    else if (strcmp(cmd, "HANG_TEST") == 0)
+    {
+        UartCli_Print("WARNING: Locking Task_10ms -> SWT_0 hardware reset in ~2.0 s...\r\n");
+        WdgM_TriggerHangTest();
     }
     else if (strcmp(cmd, "READ_DTC") == 0)
     {

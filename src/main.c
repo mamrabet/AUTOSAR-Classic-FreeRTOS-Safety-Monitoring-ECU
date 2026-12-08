@@ -53,6 +53,7 @@ extern "C" {
 #include "Mem_43_INFLS.h"
 #include "AppDem.h"
 #include "AppCom.h"
+#include "WdgM.h"
 
 /*==================================================================================================
 *                          LOCAL TYPEDEFS (STRUCTURES, UNIONS, ENUMS)
@@ -112,6 +113,9 @@ int main(void)
     Mcu_Init(&Mcu_Config);
 #endif /* (MCU_PRECOMPILE_SUPPORT == STD_ON) */
 
+    /* Capture hardware reset reason early (POWER_ON vs WATCHDOG SWT0) */
+    WdgM_CaptureBootResetReason();
+
     /* Initialize the clock tree and apply PLL as system clock */
     Mcu_InitClock(McuClockSettingConfig_0);
     while (MCU_PLL_LOCKED != Mcu_GetPllStatus())
@@ -138,6 +142,7 @@ int main(void)
     AppDem_Init();
     AppCom_Init();
     Rte_Init();
+    WdgM_Init();
     Os_Tasks_InitAndStart();
 
 

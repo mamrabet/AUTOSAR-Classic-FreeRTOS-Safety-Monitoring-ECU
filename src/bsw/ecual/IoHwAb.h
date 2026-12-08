@@ -11,5 +11,6 @@ uint8_t IoHwAb_ReadLoadPercent(void);
 bool IoHwAb_ReadTempDeciC(int16_t *outDeciC);
 bool IoHwAb_ReadAccelMg(int16_t *axMg, int16_t *ayMg, int16_t *azMg);
 void IoHwAb_TriggerSimulatedImpact(void);
+void IoHwAb_TriggerSimulatedSensorFault(void);
 
 #endif /* IOHWAB_H */

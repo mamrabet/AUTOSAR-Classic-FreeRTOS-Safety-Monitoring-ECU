@@ -38,7 +38,7 @@ void Swc_ModeManager_Run50ms(void)
         s_baseDriveMode = ECU_MODE_NORMAL;
     }
 
-    /* 1) Highest priority: crash/impact immediately latches SAFE_STATE & logs DTC */
+    /* 1) Highest priority: crash/impact or sensor plausibility fault latches SAFE_STATE */
     if (Rte_Read_ImpactDetected())
     {
         s_faultLatched = true;
@@ -47,6 +47,11 @@ void Swc_ModeManager_Run50ms(void)
     else
     {
         Rte_Call_Dem_ReportEvent(DEM_EVENT_CRASH_IMPACT, false);
+    }
+
+    if (Rte_Read_SensorFault())
+    {
+        s_faultLatched = true;
     }
 
     /* 1b) Allow UDS CLEAR_DTC command from CLI to clear latched SAFE_STATE */

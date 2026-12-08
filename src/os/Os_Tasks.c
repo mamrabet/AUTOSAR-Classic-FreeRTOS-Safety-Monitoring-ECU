@@ -8,6 +8,7 @@
 #include "Swc_ThermalMonitor.h"
 #include "UartCli.h"
 #include "AppDem.h"
+#include "WdgM.h"
 
 static void Task_10ms(void *pvParameters)
 {
@@ -15,7 +16,13 @@ static void Task_10ms(void *pvParameters)
     TickType_t lastWake = xTaskGetTickCount();
     for (;;)
     {
+        if (WdgM_IsHangTestActive())
+        {
+            /* Deliberate high-priority lockup for HANG_TEST -> SWT_0 resets MCU in ~2.0 s */
+            for (;;) {}
+        }
         Swc_ImpactDetect_Run10ms();
+        WdgM_CheckpointReached(WDGM_SE_TASK_10MS);
         vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(10U));
     }
 }
@@ -26,8 +33,9 @@ static void Task_50ms(void *pvParameters)
     TickType_t lastWake = xTaskGetTickCount();
     for (;;)
     {
-    	Swc_ModeManager_Run50ms();
-    	Swc_HmiLed_Run50ms();
+        Swc_ModeManager_Run50ms();
+        Swc_HmiLed_Run50ms();
+        WdgM_CheckpointReached(WDGM_SE_TASK_50MS);
         vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(50U));
     }
 }
@@ -38,7 +46,9 @@ static void Task_100ms(void *pvParameters)
     TickType_t lastWake = xTaskGetTickCount();
     for (;;)
     {
-    	Swc_ThermalMonitor_Run100ms();
+        Swc_ThermalMonitor_Run100ms();
+        WdgM_CheckpointReached(WDGM_SE_TASK_100MS);
+        WdgM_MainFunction();
         vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(100U));
     }
 }

@@ -13,12 +13,16 @@
 #define SIM_IMPACT_PULSE_TICKS  (5U)        /* 5 x 10 ms = 50 ms simulated 3.5g crash pulse */
 #define SIM_IMPACT_X_MG         (3500)      /* 3.5g horizontal impact acceleration */
 #define SIM_GRAVITY_Z_MG        (1000)      /* 1.0g vertical resting gravity */
+#define SIM_SENSOR_FAULT_TICKS  (3U)        /* 3 x 100 ms = 300 ms out-of-range temp pulse */
+#define SIM_SENSOR_FAULT_DECIC  (1500)      /* +150.0 degC (> +125.0 degC plausibility max) */
 
 static Adc_ValueGroupType s_adcPotBuffer       = 0U;
 /* Mutex serializing access to the shared LPI2C_1 bus across Task_10ms and Task_100ms */
 static SemaphoreHandle_t  s_i2cMutex           = NULL;
 /* Remaining 10 ms samples of simulated crash pulse (used when U17 FXLS8964AF is DNP) */
 static volatile uint8_t   s_simImpactTicksLeft = 0U;
+/* Remaining 100 ms samples of simulated out-of-range temperature sensor fault */
+static volatile uint8_t   s_simSensorFaultTicksLeft = 0U;
 
 static uint16 PctToPwmDuty(uint8_t pct)
 {
@@ -100,6 +104,16 @@ bool IoHwAb_ReadTempDeciC(int16_t *outDeciC)
 {
     bool ok = false;
 
+    if (s_simSensorFaultTicksLeft > 0U)
+    {
+        s_simSensorFaultTicksLeft--;
+        if (outDeciC != NULL)
+        {
+            *outDeciC = SIM_SENSOR_FAULT_DECIC;
+        }
+        return true;
+    }
+
     if ((s_i2cMutex != NULL) && (xSemaphoreTake(s_i2cMutex, portMAX_DELAY) == pdTRUE))
     {
         ok = P3t1750_ReadTempDeciC(outDeciC);
@@ -111,6 +125,11 @@ bool IoHwAb_ReadTempDeciC(int16_t *outDeciC)
 void IoHwAb_TriggerSimulatedImpact(void)
 {
     s_simImpactTicksLeft = SIM_IMPACT_PULSE_TICKS;
+}
+
+void IoHwAb_TriggerSimulatedSensorFault(void)
+{
+    s_simSensorFaultTicksLeft = SIM_SENSOR_FAULT_TICKS;
 }
 
 bool IoHwAb_ReadAccelMg(int16_t *axMg, int16_t *ayMg, int16_t *azMg)

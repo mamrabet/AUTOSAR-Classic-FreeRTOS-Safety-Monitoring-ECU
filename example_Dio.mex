@@ -512,6 +512,16 @@
                   <data type="Version">0.1.0</data>
                </feature>
             </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.wdg" description="wdg is not found in the toolchain/IDE project. The project will not compile!" problem_level="2" source="Peripherals">
+               <feature name="enabled" evaluation="equal">
+                  <data type="Boolean">true</data>
+               </feature>
+            </dependency>
+            <dependency resourceType="SWComponent" resourceId="platform.driver.wdg" description="An unsupported version of the wdg in the toolchain/IDE project. Required: ${required_value}, actual: ${actual_value}. The project might not compile correctly." problem_level="1" source="Peripherals">
+               <feature name="version" evaluation="equivalent">
+                  <data type="Version">1.0.0</data>
+               </feature>
+            </dependency>
          </dependencies>
          <generated_project_files>
             <file path="board/Siul2_Port_Ip_Cfg.c" update_enabled="true"/>
@@ -651,6 +661,10 @@
             <file path="generate/include/Stm_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Stm_Ip_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/Stm_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Swt_43_Instance0_Ip_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Swt_Ip_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Swt_Ip_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Swt_Ip_DeviceRegisters.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_Cfg.h" update_enabled="true"/>
             <file path="generate/include/System_Ip_CfgDefines.h" update_enabled="true"/>
             <file path="generate/include/Trgmux_Ip_Cfg.h" update_enabled="true"/>
@@ -660,6 +674,12 @@
             <file path="generate/include/Tspc_Port_Ip_PBcfg.h" update_enabled="true"/>
             <file path="generate/include/Uart_Ipw_Cfg.h" update_enabled="true"/>
             <file path="generate/include/Uart_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_43_Instance0_Ipw_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_43_Instance0_PBcfg.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_Cfg.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_CfgExt.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_Cfg_Defines.h" update_enabled="true"/>
+            <file path="generate/include/Wdg_Ipw_Cfg_Defines.h" update_enabled="true"/>
             <file path="generate/include/modules.h" update_enabled="true"/>
             <file path="generate/src/Adc_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Adc_Ipw_PBcfg.c" update_enabled="true"/>
@@ -718,10 +738,15 @@
             <file path="generate/src/Sdadc_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Siul2_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Stm_Ip_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Swt_43_Instance0_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Trgmux_Ip_Cfg.c" update_enabled="true"/>
             <file path="generate/src/Trgmux_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Tspc_Port_Ip_PBcfg.c" update_enabled="true"/>
             <file path="generate/src/Uart_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Wdg_43_Instance0_Cfg.c" update_enabled="true"/>
+            <file path="generate/src/Wdg_43_Instance0_Ipw_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Wdg_43_Instance0_PBcfg.c" update_enabled="true"/>
+            <file path="generate/src/Wdg_CfgExt.c" update_enabled="true"/>
          </generated_project_files>
          <peripherals_profile>
             <processor_version>0.0.0</processor_version>
@@ -1592,6 +1617,10 @@
                                     <struct name="1">
                                        <setting name="Name" value="McuClockReferencePoint_1"/>
                                        <setting name="McuClockFrequencySelect" value="AIPS_SLOW_CLK"/>
+                                    </struct>
+                                    <struct name="2">
+                                       <setting name="Name" value="McuClockReferencePoint_2"/>
+                                       <setting name="McuClockFrequencySelect" value="SIRC_CLK"/>
                                     </struct>
                                  </array>
                               </struct>
@@ -3940,6 +3969,129 @@
                            <setting name="SwMajorVersion" value="7"/>
                            <setting name="SwMinorVersion" value="0"/>
                            <setting name="SwPatchVersion" value="1"/>
+                        </struct>
+                     </config_set>
+                  </instance>
+                  <instance name="Wdg" uuid="c117a4c1-3404-4e6f-8824-8f49db5f5dcd" type="Wdg" type_id="Wdg" mode="autosar" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
+                     <config_set name="Wdg">
+                        <setting name="Name" value="Wdg"/>
+                        <struct name="ConfigTimeSupport">
+                           <setting name="POST_BUILD_VARIANT_USED" value="false"/>
+                           <setting name="IMPLEMENTATION_CONFIG_VARIANT" value="VARIANT-LINK-TIME"/>
+                        </struct>
+                        <array name="WdgDemEventParameterRefs"/>
+                        <struct name="WdgGeneral">
+                           <setting name="Name" value="WdgGeneral"/>
+                           <array name="WdgEcucPartitionRef"/>
+                           <struct name="AutosarExt">
+                              <setting name="Name" value="AutosarExt"/>
+                              <setting name="WdgDisableDemReportErrorStatus" value="true"/>
+                           </struct>
+                           <setting name="WdgDevErrorDetect" value="false"/>
+                           <setting name="WdgDisableAllowed" value="true"/>
+                           <setting name="WdgEnableUserModeSupport" value="false"/>
+                           <setting name="WdgEnableDirectService" value="true"/>
+                           <setting name="WdgEnableClearResetRequest" value="false"/>
+                           <setting name="WdgEnableMultiPartitionSupport" value="false"/>
+                           <setting name="WdgTimeoutMethod" value="OSIF_COUNTER_DUMMY"/>
+                           <setting name="WdgOsifTimeoutVal" value="3000"/>
+                           <setting name="WdgIndex" value="0"/>
+                           <setting name="WdgInitialTimeout" value="0"/>
+                           <setting name="WdgMaxTimeout" value="12"/>
+                           <setting name="WdgRunArea" value="RAM"/>
+                           <setting name="WdgCallbackNotification" value="NULL_PTR"/>
+                           <setting name="WdgVersionInfoApi" value="true"/>
+                        </struct>
+                        <array name="WdgClockReferencePoint">
+                           <struct name="0">
+                              <setting name="Name" value="WdgClockReferencePoint_0"/>
+                              <setting name="WdgClockReference" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_0"/>
+                           </struct>
+                           <struct name="1">
+                              <setting name="Name" value="WdgClockReferencePoint_2"/>
+                              <setting name="WdgClockReference" value="/Mcu/Mcu/McuModuleConfiguration/McuClockSettingConfig_0/McuClockReferencePoint_2"/>
+                           </struct>
+                        </array>
+                        <struct name="WdgSettingsConfig">
+                           <setting name="Name" value="WdgSettingsConfig"/>
+                           <setting name="WdgInstance" value="SWT0"/>
+                           <setting name="WdgDefaultMode" value="WDGIF_FAST_MODE"/>
+                           <setting name="WdgExternalTriggerCounterRef" value="/Gpt/Gpt/GptChannelConfigSet/GptChannelConfiguration_0"/>
+                           <setting name="WdgInterruptContentEnable" value="false"/>
+                           <array name="WdgExternalConfiguration"/>
+                           <struct name="WdgSettingsFast">
+                              <setting name="Name" value="WdgSettingsFast"/>
+                              <setting name="WdgClockValue" value="32"/>
+                              <setting name="WdgClkSrcRef" value="/Wdg/Wdg/WdgClockReferencePoint_2"/>
+                              <setting name="WdgMasterAccessProtectionforMaster0" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster1" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster2" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster3" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster4" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster5" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster6" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster7" value="true"/>
+                              <setting name="WdgKeyedService" value="false"/>
+                              <setting name="WdgServiceKeyValue" value="0"/>
+                              <setting name="WdgSoftLockConfiguration" value="false"/>
+                              <setting name="WdgHardLockConfiguration" value="false"/>
+                              <setting name="WdgRunsInStopMode" value="false"/>
+                              <setting name="WdgRunsInDebugMode" value="false"/>
+                              <setting name="WdgOperationMode" value="ResetOnTimeOut"/>
+                              <setting name="WdgResetOnInvalidAccess" value="BusError"/>
+                              <setting name="WdgClockSelection" value="OscillatorClock"/>
+                              <setting name="WdgTimeoutPeriod" value="2"/>
+                              <setting name="WdgWindowMode" value="false"/>
+                              <setting name="WdgWindowPeriod" value="0"/>
+                           </struct>
+                           <struct name="WdgSettingsOff">
+                              <setting name="Name" value="WdgSettingsOff"/>
+                              <setting name="WdgSoftLockConfiguration" value="false"/>
+                              <setting name="WdgHardLockConfiguration" value="false"/>
+                           </struct>
+                           <struct name="WdgSettingsSlow">
+                              <setting name="Name" value="WdgSettingsSlow"/>
+                              <setting name="WdgClockValue" value="32"/>
+                              <setting name="WdgClkSrcRef" value="/Wdg/Wdg/WdgClockReferencePoint_2"/>
+                              <setting name="WdgMasterAccessProtectionforMaster0" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster1" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster2" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster3" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster4" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster5" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster6" value="true"/>
+                              <setting name="WdgMasterAccessProtectionforMaster7" value="true"/>
+                              <setting name="WdgKeyedService" value="false"/>
+                              <setting name="WdgServiceKeyValue" value="0"/>
+                              <setting name="WdgSoftLockConfiguration" value="false"/>
+                              <setting name="WdgHardLockConfiguration" value="false"/>
+                              <setting name="WdgRunsInStopMode" value="false"/>
+                              <setting name="WdgRunsInDebugMode" value="true"/>
+                              <setting name="WdgOperationMode" value="ResetOnTimeOut"/>
+                              <setting name="WdgResetOnInvalidAccess" value="BusError"/>
+                              <setting name="WdgClockSelection" value="OscillatorClock"/>
+                              <setting name="WdgTimeoutPeriod" value="0.004"/>
+                              <setting name="WdgWindowMode" value="false"/>
+                              <setting name="WdgWindowPeriod" value="0"/>
+                           </struct>
+                        </struct>
+                        <struct name="WdgPublishedInformation">
+                           <setting name="Name" value="WdgPublishedInformation"/>
+                           <setting name="WdgTriggerMode" value="WDG_BOTH"/>
+                        </struct>
+                        <struct name="CommonPublishedInformation">
+                           <setting name="Name" value="CommonPublishedInformation"/>
+                           <setting name="ArReleaseMajorVersion" value="4"/>
+                           <setting name="ArReleaseMinorVersion" value="9"/>
+                           <setting name="ArReleaseRevisionVersion" value="0"/>
+                           <setting name="ModuleId" value="102"/>
+                           <setting name="SwMajorVersion" value="7"/>
+                           <setting name="SwMinorVersion" value="0"/>
+                           <setting name="SwPatchVersion" value="1"/>
+                           <array name="VendorApiInfix">
+                              <setting name="0" value="Instance0"/>
+                           </array>
+                           <setting name="VendorId" value="43"/>
                         </struct>
                      </config_set>
                   </instance>
