@@ -39,6 +39,18 @@ extern "C" {
 *   bound by the applicable license terms, then you may not retain, install,
 *   activate or otherwise use the software.
 ==================================================================================================*/
+/*==================================================================================================
+ * main.c — FRDM-A-S32K344 AUTOSAR Classic + FreeRTOS Safety & Monitoring ECU Entry Point
+ *
+ * Startup Sequence (strictly ordered for S32K344 hardware & safety):
+ *   1. Mcu_Init() + WdgM_CaptureBootResetReason()  : Capture MC_RGM reset cause early.
+ *   2. Mcu_InitClock() -> Wait PLL -> Distribute   : Bring Cortex-M7 to 160 MHz & AIPS_SLOW to 40 MHz.
+ *   3. Mcu_SetMode() + Port_Init() + Platform_Init : Enable peripheral clock gates, pins, and NVIC IRQs.
+ *   4. MCAL Driver Init                            : Mcl, Pwm, Adc, I2c, Uart, Mem_43_INFLS.
+ *   5. ECUAL / BSW Services / RTE Init             : IoHwAb, AppDem, AppCom (FlexCAN_0), Rte, PerfBench.
+ *   6. WdgM_Init()                                 : Arm SWT_0 (2.0 s hardware watchdog) right before RTOS.
+ *   7. Os_Tasks_InitAndStart()                     : Launch FreeRTOS scheduler (never returns).
+ *================================================================================================*/
 #include "Mcu.h"
 #include "Port.h"
 #include "IoHwAb.h"
@@ -98,58 +110,57 @@ extern "C" {
 /*==================================================================================================
 *                                       GLOBAL FUNCTIONS
 ==================================================================================================*/
+/* Legacy M1 Gpt notification stub retained because Gpt_PBcfg.c references this symbol. */
 void Gpt_LedBlinkCallback(void) {}
 
 /**
-* @brief        Main function of the example
-* @details      Initialize the used drivers and uses the Dio
-*               driver to toggle a LED on a push button
-*/
+ * @brief  ECU C entry point: initializes clocks, MCAL, BSW services, RTE, Watchdog, and FreeRTOS.
+ */
 int main(void)
 {
-    /* Initialize the Mcu driver */
+    /* 1. Initialize MCU driver and capture hardware reset reason (POWER_ON vs WATCHDOG SWT0) */
 #if (MCU_PRECOMPILE_SUPPORT == STD_ON)
     Mcu_Init(NULL_PTR);
 #elif (MCU_PRECOMPILE_SUPPORT == STD_OFF)
     Mcu_Init(&Mcu_Config);
 #endif /* (MCU_PRECOMPILE_SUPPORT == STD_ON) */
 
-    /* Capture hardware reset reason early (POWER_ON vs WATCHDOG SWT0) */
     WdgM_CaptureBootResetReason();
 
-    /* Initialize the clock tree and apply PLL as system clock */
+    /* 2. Configure 160 MHz PLL, wait for lock, and distribute to CPU + peripheral buses */
     Mcu_InitClock(McuClockSettingConfig_0);
     while (MCU_PLL_LOCKED != Mcu_GetPllStatus())
     {
-        /* Wait for 160 MHz PLL to lock */
+        /* Wait for 160 MHz PLL to lock before switching from 48 MHz FIRC */
     }
     Mcu_DistributePllClock();
 
-    /* Apply a mode configuration */
+    /* 3. Apply power/clock-gate mode, pin muxing, and NVIC interrupt table */
     Mcu_SetMode(McuModeSettingConf);
-
-    /* Initialize all pins using the Port driver */
     Port_Init(NULL_PTR);
     Platform_Init(NULL_PTR);
 
-    Mcl_Init(&Mcl_Config);
-    Pwm_Init(&Pwm_Config);
-    Adc_Init(&Adc_Config);
-    I2c_Init(&I2c_Config);
-    Uart_Init(NULL_PTR);
-    Mem_43_INFLS_Init(NULL_PTR);
+    /* 4. Initialize NXP RTD MCAL peripheral drivers */
+    Mcl_Init(&Mcl_Config);          /* eMIOS_1 CH23 Master Bus (1 kHz PWM timebase) */
+    Pwm_Init(&Pwm_Config);          /* RGB LED channels on PTA29 / PTA30 / PTA31 */
+    Adc_Init(&Adc_Config);          /* 14-bit SAR ADC0_P7 on PTA9 (potentiometer) */
+    I2c_Init(&I2c_Config);          /* LPI2C_1 on PTC6 / PTC7 (temp + accel bus) */
+    Uart_Init(NULL_PTR);            /* LPUART_6 on PTA15 / PTA16 (115200 8N1 CLI) */
+    Mem_43_INFLS_Init(NULL_PTR);    /* Internal Data Flash Sector 0 (0x10000000) */
 
+    /* 5. Initialize ECU Abstraction, BSW Services, RTE, and Cortex-M7 DWT benchmarking */
     IoHwAb_Init();
-    AppDem_Init();
-    AppCom_Init();
-    Rte_Init();
-    PerfBench_Init();
+    AppDem_Init();                  /* Load persisted DTCs from Data Flash */
+    AppCom_Init();                  /* Start FLEXCAN_0 in internal loopback mode */
+    Rte_Init();                     /* Create mutex-protected inter-SWC data bus */
+    PerfBench_Init();               /* Unlock & start 160 MHz DWT->CYCCNT counter */
+
+    /* 6. Arm SWT_0 hardware watchdog (2.0 s @ 32 kHz SIRC) and launch FreeRTOS scheduler */
     WdgM_Init();
     Os_Tasks_InitAndStart();
 
-
-
-    return (0U);
+    /* Unreachable when FreeRTOS scheduler is running */
+    return 0;
 }
 
 
